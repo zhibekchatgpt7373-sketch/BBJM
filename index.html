@@ -478,7 +478,15 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
   const apiBase = String(window.BBJM_API_BASE || "").replace(/\/+$/, "");
   const labels = ["A", "B", "C", "D"];
   const classNames = ["9А", "9Б", "9В", "9Г", "9Д"];
+  const studentRoster = {
+    "9А": ["Әукен Әннұр", "Байжигитова Аяулым", "Джуманов Ерасыл", "Ермекбай Айдана", "Жүсіп Дамила", "Карипова Аружан", "Қабиден Ақсұңқар", "Нұрмұхан Нұрәлі", "Сулейменов Ильхам", "Төлеген Нұралы"]
+  };
   const classSelect = (id, name) => `<select class="field" id="${id}" name="${name}" required><option value="" selected disabled>Сыныпты таңдаңыз</option>${classNames.map((className) => `<option value="${className}">${className}</option>`).join("")}</select>`;
+  const studentNameControl = (className = "", selectedName = "") => {
+    const roster = studentRoster[className];
+    if (roster) return `<select class="field" id="student-name" name="name" required><option value="" ${selectedName ? "" : "selected"} disabled>Аты-жөніңізді таңдаңыз</option>${roster.map((name) => `<option value="${esc(name)}" ${name === selectedName ? "selected" : ""}>${esc(name)}</option>`).join("")}</select>`;
+    return `<input class="field" id="student-name" name="name" autocomplete="name" placeholder="Мысалы, Айдана Нұрланқызы" required minlength="2" maxlength="60" value="${esc(selectedName)}">`;
+  };
   const newId = () => globalThis.crypto?.randomUUID?.() || `id-${Date.now()}-${Math.random().toString(16).slice(2)}`;
   function storageAdapter(name) {
     const memory = new Map();
@@ -950,7 +958,7 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
     const skillRows = [...skillTotals].sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total).slice(0, 5);
     return `<div class="page-shell"><section class="teacher-hero"><div><div class="eyebrow" style="color:#d4cef9">МҰҒАЛІМ КАБИНЕТІ</div><h1>Қош келдіңіз, ${esc(teacherName)}!</h1><p>${esc(classroom.name)} · дайындық барысы.</p></div><div class="class-code-box"><small>Оқушыларға айтылатын сынып атауы</small><strong>${esc(classroom.name)}</strong></div></section>
       <section class="teacher-stats"><article class="teacher-stat"><span>Оқушы саны</span><strong>${students.length}</strong></article><article class="teacher-stat"><span>Тапсырылған тест</span><strong>${attempts.length}</strong></article><article class="teacher-stat"><span>Сыныптың орташа нәтижесі</span><strong>${average === null ? "—" : `${average}%`}</strong></article><article class="teacher-stat"><span>Белгіленген үзіліс</span><strong>${attempts.reduce((sum, attempt) => sum + (attempt.focusLossCount || 0), 0) + students.reduce((sum, student) => sum + (student.openFocusLossCount || 0), 0)}</strong></article></section>
-      <section class="report-panel"><div class="report-toolbar"><div><h3>Оқушылар және талпыныстар тарихы</h3><span class="tiny muted">${students.length ? "Нәтиже әр нұсқа бойынша сақталады" : "Оқушылар сынақ тапсырған соң нәтижелер осында шығады"}</span></div><div class="report-actions"><input class="search-input" id="report-search" type="search" value="${esc(reportFilter)}" placeholder="Оқушыны іздеу…" aria-label="Оқушыны атымен сүзу"><button class="button outline small" data-action="export-csv">CSV жүктеу</button><button class="button soft small" data-action="print-report">PDF сақтау</button></div></div><div class="table-wrap"><table class="report-table"><thead><tr><th>Оқушы</th><th>Талпыныс</th><th>Орташа</th><th>Соңғы нұсқа</th><th>Соңғы нәтиже</th><th>Үзіліс белгісі</th></tr></thead><tbody>${filtered.length ? filtered.map((student) => {
+      <section class="report-panel"><div class="report-toolbar"><div><h3>Оқушылар және талпыныстар тарихы</h3><span class="tiny muted">${students.length ? "Нәтиже әр нұсқа бойынша сақталады" : "Оқушылар сынақ тапсырған соң нәтижелер осында шығады"}</span></div><div class="report-actions"><input class="search-input" id="report-search" type="search" value="${esc(reportFilter)}" placeholder="Оқушыны іздеу…" aria-label="Оқушыны атымен сүзу"><button class="button outline small" data-action="refresh-report">Жаңарту</button><button class="button outline small" data-action="export-csv">CSV жүктеу</button><button class="button soft small" data-action="print-report">PDF сақтау</button></div></div><div class="table-wrap"><table class="report-table"><thead><tr><th>Оқушы</th><th>Талпыныс</th><th>Орташа</th><th>Соңғы нұсқа</th><th>Соңғы нәтиже</th><th>Үзіліс белгісі</th></tr></thead><tbody>${filtered.length ? filtered.map((student) => {
         const tries = student.attempts || [];
         const avg = tries.length ? Math.round(tries.reduce((sum, attempt) => sum + attempt.percent, 0) / tries.length) : null;
         const latest = [...tries].sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))[0];
@@ -1005,7 +1013,7 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
   }
 
   function showStudentModal() {
-    openModal(`<h2 id="modal-title">Оқушы болып кіру</h2><p>Аты-жөніңіз бен сыныбыңызды жазыңыз. Оқушы кілті қажет емес.</p>${window.BBJM_STATIC_MODE ? `<div class="notice static-mode-note"><strong>GitHub Pages режимі:</strong> деректер әр браузерде бөлек сақталады. Мұғалім сынып ашқан браузерде ғана оқушы сол сыныпқа кіріп, нәтижесін ортақ көре алады.</div>` : ""}<form data-form="student-join"><div class="field-wrap"><label for="student-name">Оқушының аты-жөні</label><input class="field" id="student-name" name="name" autocomplete="name" placeholder="Мысалы, Айдана Нұрланқызы" required minlength="2" maxlength="60"></div><div class="field-wrap"><label for="student-class-name">Сынып атауы</label>${classSelect("student-class-name", "className")}</div>${apiBase ? `<p class="tiny muted">Тест жауаптары мен нәтижесі мұғалімнің ортақ есебінде сақталады.</p>` : ""}<div class="form-error" id="student-error"></div><button class="button primary full" type="submit">Жалғастыру</button></form>`);
+    openModal(`<h2 id="modal-title">Оқушы болып кіру</h2><p>Сыныбыңыз бен аты-жөніңізді таңдаңыз. Оқушы кілті қажет емес.</p>${window.BBJM_STATIC_MODE ? `<div class="notice static-mode-note"><strong>GitHub Pages режимі:</strong> деректер әр браузерде бөлек сақталады. Мұғалім сынып ашқан браузерде ғана оқушы сол сыныпқа кіріп, нәтижесін ортақ көре алады.</div>` : ""}<form data-form="student-join"><div class="field-wrap"><label for="student-class-name">Сынып атауы</label>${classSelect("student-class-name", "className")}</div><div class="field-wrap" id="student-name-control"><label for="student-name">Оқушының аты-жөні</label>${studentNameControl()}</div>${apiBase ? `<p class="tiny muted">Тест жауаптары мен нәтижесі мұғалімнің ортақ есебінде сақталады.</p>` : ""}<div class="form-error" id="student-error"></div><button class="button primary full" type="submit">Жалғастыру</button></form>`);
   }
 
   function showKeyModal({ title, detail, keyLabel, key, role }) {
@@ -1154,6 +1162,15 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
     handleForm(form);
   });
 
+  document.addEventListener("change", (event) => {
+    if (event.target.id !== "student-class-name") return;
+    const form = event.target.closest("form[data-form=student-join]");
+    const container = form?.querySelector("#student-name-control");
+    if (!container) return;
+    const selectedName = form.elements.name?.value || "";
+    container.innerHTML = `<label for="student-name">Оқушының аты-жөні</label>${studentNameControl(event.target.value, selectedName)}`;
+  });
+
   document.addEventListener("input", (event) => {
     if (event.target.id === "report-search") {
       reportFilter = event.target.value;
@@ -1175,7 +1192,18 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
 
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") recordFocusLoss("hidden");
+    else if (view === "teacher" && user?.role === "teacher") {
+      reportData = null;
+      reportLoading = false;
+      loadReport();
+    }
   });
+  setInterval(() => {
+    if (view === "teacher" && user?.role === "teacher" && !reportLoading) {
+      reportData = null;
+      loadReport();
+    }
+  }, 30000);
   window.addEventListener("blur", () => {
     clearTimeout(blurTimer);
     blurTimer = setTimeout(() => {
