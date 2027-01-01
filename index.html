@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f6fb">
+  <meta name="description" content="9-сыныпқа арналған қазақ тіліндегі ББЖМ оқу сауаттылығы тренажері. Екі мәтін, 15 тапсырма, түсіндірмелі нәтиже.">
+  <title>ББЖМ Smart — Оқу сауаттылығы</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMjAiIGZpbGw9IiM3MTU4ZTgiLz4KICA8cGF0aCBkPSJNMTggMTVoMThjOSAwIDE0IDQgMTQgMTEgMCA1LTMgOC03IDkgNiAxIDEwIDUgMTAgMTEgMCA4LTYgMTMtMTcgMTNIMThWMTV6bTEyIDE1aDVjMyAwIDUtMSA1LTRzLTItNC01LTRoLTV2OHptMCAxOWg3YzQgMCA2LTIgNi01cy0yLTUtNi01aC03djEweiIgZmlsbD0iI2ZmZiIvPgo8L3N2Zz4K">
+  <style>
+:root {
+  --ink: #20203d;
+  --muted: #72738c;
+  --soft: #a1a1b7;
+  --line: #e9e8f1;
+  --paper: #fff;
+  --bg: #f6f6fb;
+  --purple: #7056e8;
+  --purple-dark: #513cc2;
+  --purple-soft: #eeebff;
+  --teal: #2aa98f;
+  --teal-soft: #e6f7f2;
+  --gold: #d49335;
+  --shadow: 0 18px 55px rgba(40, 35, 85, .08);
+  --radius: 24px;
+  font-family: 'Segoe UI', 'Trebuchet MS', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; background: var(--bg); }
+button, input { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+.topbar { height: 82px; display: flex; align-items: center; gap: 36px; padding: 0 clamp(20px, 5vw, 76px); background: rgba(255,255,255,.9); border-bottom: 1px solid rgba(224,223,235,.8); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(18px); }
+.brand { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
+.brand-mark { width: 42px; height: 42px; display: grid; place-items: center; color: white; border-radius: 15px; background: linear-gradient(145deg,#876df4,#6148dc); font-size: 23px; font-weight: 800; box-shadow: 0 7px 15px rgba(112,86,232,.25); }
+.brand-mark.mini { width: 28px; height: 28px; border-radius: 10px; font-size: 16px; }
+.brand-word { font-size: 15px; font-weight: 800; letter-spacing: -.04em; line-height: 1.05; }
+.brand-word > span { color: var(--purple); font-size: 9px; letter-spacing: .11em; margin-left: 4px; vertical-align: 2px; }
+.brand-word small { display: block; color: var(--muted); font-size: 9px; font-weight: 600; letter-spacing: .02em; margin-top: 4px; }
+.main-nav { display: flex; align-items: center; gap: 7px; margin-right: auto; }
+.nav-link { border: 0; background: transparent; color: #77778e; font-size: 12px; font-weight: 700; padding: 12px 15px; border-radius: 12px; }
+.nav-link:hover, .nav-link.active { color: var(--purple-dark); background: #f1efff; }
+.account-area { display: flex; align-items: center; gap: 12px; }
+.account-name { font-size: 11px; color: var(--muted); font-weight: 700; max-width: 145px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.account-avatar { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 12px; background: #e9e5ff; color: var(--purple-dark); font-weight: 800; font-size: 12px; }
+.menu-toggle { display: none; }
+.button { border: 0; border-radius: 13px; padding: 13px 18px; display: inline-flex; justify-content: center; align-items: center; gap: 9px; font-size: 12px; line-height: 1.2; font-weight: 800; transition: transform .18s, box-shadow .18s, background .18s; }
+.button:hover { transform: translateY(-2px); }
+.button.primary { color: white; background: linear-gradient(135deg,#785fec,#6048d8); box-shadow: 0 9px 20px rgba(105,79,223,.24); }
+.button.primary:hover { box-shadow: 0 12px 24px rgba(105,79,223,.32); }
+.button.soft { color: var(--purple-dark); background: var(--purple-soft); }
+.button.outline { color: var(--ink); background: white; border: 1px solid var(--line); }
+.button.ghost { background: transparent; color: var(--muted); }
+.button.small { padding: 10px 13px; font-size: 11px; }
+.button.full { width: 100%; }
+.button:disabled { opacity: .55; cursor: wait; transform: none; }
+.site-footer { min-height: 78px; padding: 18px clamp(20px,5vw,76px); border-top: 1px solid var(--line); display: flex; align-items: center; gap: 20px; color: var(--muted); font-size: 10px; }
+.footer-brand { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 11px; font-weight: 800; }
+.footer-about { margin-left: auto; background: none; border: 0; color: var(--purple-dark); font-size: 10px; font-weight: 800; }
+
+#app-main { min-height: calc(100vh - 160px); }
+.page-shell { max-width: 1220px; margin: 0 auto; padding: 45px 32px 70px; }
+.eyebrow { display: flex; align-items: center; gap: 9px; color: var(--purple-dark); font-weight: 800; font-size: 10px; letter-spacing: .11em; text-transform: uppercase; }
+.eyebrow::before { content: ''; width: 22px; height: 2px; background: var(--purple); border-radius: 4px; }
+.page-title { font-size: clamp(28px,4vw,46px); letter-spacing: -.055em; line-height: 1.13; margin: 15px 0 12px; font-weight: 800; }
+.lead { max-width: 640px; color: var(--muted); font-size: 13px; line-height: 1.8; margin: 0; }
+.muted { color: var(--muted); }
+.tiny { font-size: 10px; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin: 55px 0 22px; }
+.section-heading h2 { margin: 0; font-size: 21px; letter-spacing: -.04em; }
+.section-heading p { margin: 7px 0 0; color: var(--muted); font-size: 11px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 30px; padding: 7px 11px; background: #f0eff7; color: #686982; font-size: 9px; font-weight: 800; white-space: nowrap; }
+.pill.green { background: var(--teal-soft); color: #248b77; }
+.pill.purple { background: var(--purple-soft); color: var(--purple-dark); }
+
+.hero { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(340px,.95fr); min-height: 435px; overflow: hidden; border-radius: 31px; background: linear-gradient(112deg,#f0edff 0%,#f7f5ff 53%,#e7f8f5 100%); position: relative; box-shadow: var(--shadow); }
+.hero-copy { padding: clamp(34px,5vw,68px); position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; }
+.hero-copy h1 { font-size: clamp(37px,5.3vw,66px); line-height: 1.06; letter-spacing: -.065em; margin: 18px 0; max-width: 600px; }
+.hero-copy h1 span { color: var(--purple); }
+.hero-copy p { max-width: 480px; color: #6e6e87; font-size: 13px; line-height: 1.8; margin: 0 0 24px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-art { display: flex; align-items: center; justify-content: center; min-height: 360px; position: relative; overflow: hidden; }
+.hero-art::before { content: ''; width: 385px; height: 385px; border-radius: 50%; background: radial-gradient(circle at 44% 40%,rgba(255,255,255,.85),rgba(163,150,246,.18) 67%,transparent 68%); position: absolute; }
+.orbit { position: absolute; border: 1px solid rgba(112,86,232,.16); border-radius: 50%; width: 275px; height: 120px; transform: rotate(-28deg); }
+.orbit.two { width: 335px; height: 170px; transform: rotate(33deg); border-color: rgba(42,169,143,.17); }
+.mascot { position: relative; width: 210px; height: 270px; z-index: 1; animation: float 5s ease-in-out infinite; }
+.mascot-shadow { position: absolute; width: 165px; height: 23px; border-radius: 50%; bottom: 5px; left: 24px; background: rgba(71,60,131,.15); filter: blur(5px); }
+.robot-head { width: 143px; height: 119px; background: linear-gradient(150deg,#fff,#e8e6ff); border: 4px solid #6e58d9; border-radius: 42px 42px 35px 35px; position: absolute; left: 34px; top: 22px; box-shadow: inset -10px -10px 0 rgba(114,89,231,.08),0 14px 20px rgba(83,69,174,.16); }
+.robot-ear { width: 17px; height: 36px; border-radius: 9px; background: #8f7df2; position: absolute; top: 57px; }
+.robot-ear.left { left: 21px; }.robot-ear.right { right: 17px; }
+.robot-antenna { width: 5px; height: 22px; background: #7158e8; position: absolute; top: 5px; left: 102px; border-radius: 5px; }
+.robot-antenna::after { content: ''; position: absolute; width: 15px; height: 15px; border-radius: 50%; background: #ffd078; top: -10px; left: -5px; box-shadow: 0 0 15px #ffd078; }
+.robot-eyes { position: absolute; top: 54px; left: 37px; display: flex; gap: 28px; }
+.robot-eye { width: 13px; height: 18px; border-radius: 50%; background: #343453; position: relative; }
+.robot-eye::after { content: ''; position: absolute; width: 4px; height: 5px; border-radius: 50%; background: white; top: 3px; left: 3px; }
+.robot-smile { position: absolute; bottom: 23px; left: 57px; width: 28px; height: 12px; border-bottom: 3px solid #5b4ac3; border-radius: 50%; }
+.robot-body { width: 127px; height: 103px; position: absolute; top: 140px; left: 42px; border-radius: 31px; background: linear-gradient(145deg,#8d7af0,#6651d5); box-shadow: 0 15px 23px rgba(86,68,190,.2); }
+.robot-body::before { content: ''; position: absolute; inset: 11px 16px; border: 1px solid rgba(255,255,255,.23); border-radius: 23px; }
+.robot-arm { width: 19px; height: 54px; position: absolute; top: 155px; background: #b8aff7; border-radius: 14px; z-index: 1; }
+.robot-arm.left { left: 22px; transform: rotate(21deg); }.robot-arm.right { right: 22px; transform: rotate(-22deg); }
+.robot-book { width: 104px; height: 62px; position: absolute; bottom: 37px; left: 51px; z-index: 3; transform: rotate(-7deg); filter: drop-shadow(0 9px 7px rgba(40,36,80,.18)); }
+.book-page { width: 51px; height: 57px; position: absolute; top: 0; background: #fff; border: 2px solid #5145a1; border-radius: 5px 10px 4px 4px; }
+.book-page.left { left: 0; transform: skewY(7deg); }.book-page.right { right: 0; transform: skewY(-7deg); }
+.book-page::after { content: ''; position: absolute; left: 10px; right: 10px; top: 17px; height: 2px; background: #bbb1ee; box-shadow: 0 9px #d5d0f2,0 18px #d5d0f2; }
+.spark { position: absolute; color: #f5b842; font-size: 22px; font-weight: 800; }.spark.s1 { top: 51px; right: 62px; }.spark.s2 { bottom: 85px; left: 54px; font-size: 15px; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-9px) rotate(1deg); } }
+
+.stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-top: 18px; }
+.stat-card { background: var(--paper); border: 1px solid #eeedf4; border-radius: 17px; padding: 17px 18px; display: flex; align-items: center; gap: 12px; }
+.stat-icon { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; color: var(--purple); background: #f0edff; font-size: 15px; font-weight: 800; }
+.stat-card:nth-child(2) .stat-icon { color: #24937f; background: #e8f8f3; }.stat-card:nth-child(3) .stat-icon { color: #ca8730; background: #fff4df; }.stat-card:nth-child(4) .stat-icon { color: #5f79d3; background: #edf1ff; }
+.stat-card strong { display: block; font-size: 16px; letter-spacing: -.04em; }.stat-card span:last-child { display: block; color: var(--muted); font-size: 9px; margin-top: 3px; }
+.test-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.test-card { background: white; border: 1px solid var(--line); border-radius: 21px; padding: 22px; position: relative; overflow: hidden; transition: transform .2s,box-shadow .2s; }
+.test-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.test-card::after { content: ''; position: absolute; right: -25px; top: -34px; width: 110px; height: 110px; border-radius: 50%; opacity: .6; background: var(--card-accent,#eeeaff); }
+.test-card.mint { --card-accent:#dff4eb; --card-color:#278f78; }.test-card.blue { --card-accent:#e5edff; --card-color:#5578ce; }.test-card.amber { --card-accent:#fff0d7; --card-color:#c88933; }.test-card.violet { --card-accent:#ebe6ff; --card-color:#7056e8; }.test-card.rose { --card-accent:#ffe7ed; --card-color:#ce6480; }
+.test-number { width: 37px; height: 37px; border-radius: 13px; display: grid; place-items: center; color: var(--card-color); background: var(--card-accent); position: relative; z-index: 1; font-size: 11px; font-weight: 800; }
+.test-card h3 { font-size: 17px; letter-spacing: -.035em; margin: 20px 0 5px; }.test-card p { margin: 0; color: var(--muted); font-size: 10px; }
+.test-meta { display: flex; gap: 7px; flex-wrap: wrap; margin: 17px 0 21px; }.test-card .button { width: 100%; }
+.test-progress { height: 4px; border-radius: 4px; background: #f0eff5; margin: 0 0 17px; overflow: hidden; }.test-progress span { display: block; height: 100%; border-radius: inherit; background: var(--card-color); }
+.feature-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.feature-card { border: 1px solid var(--line); background: white; border-radius: 18px; padding: 21px; }.feature-card .feature-icon { color: var(--purple); font-size: 20px; }.feature-card h3 { font-size: 13px; margin: 13px 0 6px; }.feature-card p { font-size: 10px; line-height: 1.7; color: var(--muted); margin: 0; }
+.notice { padding: 14px 16px; background: #fff9e9; border: 1px solid #faedc7; color: #856727; border-radius: 14px; font-size: 10px; line-height: 1.7; }
+
+.page-head { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 29px; }.page-head .page-title { font-size: clamp(27px,3vw,40px); margin: 12px 0 7px; }
+.back-link { border: 0; background: transparent; color: var(--purple-dark); font-size: 11px; font-weight: 800; padding: 8px 0; }
+.empty-card { background: white; border: 1px dashed #d7d4e8; border-radius: 21px; padding: 34px; text-align: center; }.empty-icon { width: 55px; height: 55px; border-radius: 18px; display: grid; place-items: center; margin: 0 auto 14px; color: var(--purple); background: var(--purple-soft); font-size: 22px; }.empty-card h3 { margin: 0 0 8px; }.empty-card p { color: var(--muted); font-size: 11px; line-height: 1.7; max-width: 410px; margin: 0 auto 17px; }
+
+.quiz-layout { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(260px,.7fr); gap: 20px; align-items: start; }
+.quiz-main { background: white; border: 1px solid var(--line); border-radius: 23px; padding: 27px; }
+.quiz-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }.timer { display: flex; align-items: center; gap: 8px; color: var(--purple-dark); font-size: 12px; font-weight: 800; background: var(--purple-soft); padding: 9px 13px; border-radius: 12px; font-variant-numeric: tabular-nums; }.timer.warning { background: #fff0e9; color: #c76041; }.quiz-track { height: 5px; border-radius: 5px; background: #efedf6; margin: 18px 0 22px; overflow: hidden; }.quiz-track span { display: block; height: 100%; background: linear-gradient(90deg,#745be9,#33b39a); transition: width .25s; }
+.question-head { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 10px; font-weight: 800; }.question-head .pill { padding: 5px 8px; }.question-text { font-size: clamp(17px,2vw,22px); line-height: 1.5; letter-spacing: -.025em; margin: 14px 0 20px; }.answer-list { display: grid; gap: 9px; }.answer-option { display: flex; align-items: flex-start; gap: 12px; text-align: left; background: white; border: 1px solid #e7e6ef; border-radius: 14px; padding: 14px; color: var(--ink); font-size: 11px; line-height: 1.55; transition: .16s; }.answer-option:hover { border-color: #bcb1f4; background: #faf9ff; }.answer-option.selected { border: 1.5px solid var(--purple); background: #f6f3ff; }.answer-option.correct { border-color: #55b899; background: #edf9f5; }.answer-option.incorrect { border-color: #e48a8a; background: #fff1f1; }.answer-letter { width: 23px; height: 23px; border: 1px solid #deddea; background: #f7f6fb; border-radius: 8px; display: grid; place-items: center; flex: 0 0 auto; color: #77778e; font-size: 9px; font-weight: 800; }.selected .answer-letter { color: white; background: var(--purple); border-color: var(--purple); }.correct .answer-letter { color: white; background: #32a487; border-color: #32a487; }.incorrect .answer-letter { color: white; background: #d86c72; border-color: #d86c72; }.answer-option:disabled { cursor: default; }
+.quiz-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); margin-top: 22px; padding-top: 18px; }.quiz-bottom .button { min-width: 120px; }.question-dots { display: flex; gap: 5px; flex-wrap: wrap; }.question-dot { width: 22px; height: 22px; border: 0; border-radius: 7px; background: #f1f0f6; color: #89899d; font-size: 8px; font-weight: 800; }.question-dot.done { background: #e9e5ff; color: var(--purple-dark); }.question-dot.current { background: var(--purple); color: white; }.quiz-side { display: grid; gap: 14px; }.side-card { background: white; border: 1px solid var(--line); border-radius: 19px; padding: 19px; }.side-card h3 { margin: 0 0 11px; font-size: 12px; }.side-card p { font-size: 10px; color: var(--muted); line-height: 1.7; margin: 0; }.reading-pane { max-height: 380px; overflow: auto; }.reading-pane h4 { font-size: 13px; letter-spacing: -.02em; margin: 0 0 12px; }.reading-pane p { color: #4f506a; line-height: 1.85; margin: 0 0 12px; font-size: 10px; }.reading-pane .text-type { display: inline-flex; color: #77778e; font-size: 8px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 8px; }.reading-tabs { display: flex; gap: 6px; margin-bottom: 12px; }.reading-tab { border: 0; background: #f2f1f7; color: #85849b; border-radius: 8px; padding: 7px 10px; font-size: 9px; font-weight: 800; }.reading-tab.active { color: var(--purple-dark); background: var(--purple-soft); }
+.feedback { margin-top: 13px; padding: 12px 14px; border-radius: 12px; font-size: 10px; line-height: 1.6; }.feedback.good { color: #217c69; background: #eaf8f3; }.feedback.bad { color: #a14b54; background: #fff0f0; }.feedback.neutral { color: #5e5f78; background: #f5f4f9; }.feedback strong { display: block; margin-bottom: 3px; }
+.result-hero { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; background: linear-gradient(120deg,#eeebff,#effaf6); border-radius: 24px; padding: 26px 29px; }.score-ring { width: 100px; height: 100px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--purple) var(--score,0%),#dedbed 0); position: relative; }.score-ring::before { content: ''; position: absolute; inset: 8px; background: white; border-radius: 50%; }.score-ring strong { z-index: 1; font-size: 24px; letter-spacing: -.06em; }.result-hero h2 { margin: 0 0 6px; font-size: 23px; letter-spacing: -.04em; }.result-hero p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }.result-score-text { text-align: right; }.result-score-text strong { font-size: 26px; letter-spacing: -.06em; display: block; }.result-score-text span { color: var(--muted); font-size: 10px; }.skill-list { display: grid; gap: 10px; }.skill-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; font-size: 10px; }.skill-bar { height: 5px; border-radius: 6px; background: #eeedf4; grid-column: 1 / -1; }.skill-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#765ee9,#45b69b); }.review-list { display: grid; gap: 11px; }.review-item { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: white; }.review-item h4 { margin: 0 0 7px; font-size: 11px; line-height: 1.55; }.review-item p { margin: 5px 0 0; color: var(--muted); font-size: 9px; line-height: 1.6; }.recommend-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 11px; }.recommend-card { border: 1px solid var(--line); border-radius: 15px; padding: 14px; background: white; }.recommend-card strong { font-size: 10px; }.recommend-card p { font-size: 9px; color: var(--muted); line-height: 1.55; margin: 7px 0 0; }
+
+.teacher-hero { display: flex; align-items: center; justify-content: space-between; gap: 25px; border-radius: 25px; padding: 30px; background: linear-gradient(115deg,#252446,#403675); color: white; }.teacher-hero h1 { margin: 10px 0 5px; font-size: 30px; letter-spacing: -.05em; }.teacher-hero p { margin: 0; color: #d4d1ee; font-size: 11px; }.class-code-box { min-width: 205px; border: 1px solid rgba(255,255,255,.2); border-radius: 16px; padding: 15px 18px; background: rgba(255,255,255,.08); text-align: center; }.class-code-box small { display: block; color: #c8c5e6; font-size: 8px; text-transform: uppercase; letter-spacing: .1em; }.class-code-box strong { display: block; font-size: 23px; letter-spacing: .08em; margin: 5px 0 0; }.teacher-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 13px; margin: 18px 0 28px; }.teacher-stat { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 16px; }.teacher-stat span { display: block; font-size: 9px; color: var(--muted); }.teacher-stat strong { display: block; font-size: 21px; letter-spacing: -.05em; margin-top: 5px; }.report-panel { background: white; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }.report-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 17px 19px; border-bottom: 1px solid var(--line); }.report-toolbar h3 { margin: 0; font-size: 13px; }.report-actions { display: flex; gap: 8px; }.search-input { width: min(240px,35vw); padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; outline: none; color: var(--ink); font-size: 10px; }.search-input:focus,.field:focus { border-color: #9d8cf0; box-shadow: 0 0 0 3px #f0edff; }.table-wrap { overflow-x: auto; }.report-table { width: 100%; border-collapse: collapse; min-width: 620px; }.report-table th { color: #86869b; text-align: left; font-size: 8px; text-transform: uppercase; letter-spacing: .09em; font-weight: 800; padding: 12px 18px; background: #fbfbfd; }.report-table td { border-top: 1px solid #f0eff5; padding: 13px 18px; font-size: 10px; }.score-chip { display: inline-block; border-radius: 8px; padding: 5px 8px; color: #287f6e; background: #eaf8f3; font-size: 9px; font-weight: 800; }.table-empty { padding: 28px!important; text-align: center; color: var(--muted); }.privacy-note { margin-top: 12px; color: var(--muted); font-size: 9px; line-height: 1.6; }
+.teacher-gate { max-width: 850px; margin: 0 auto; display: grid; grid-template-columns: .9fr 1.1fr; border-radius: 26px; overflow: hidden; background: white; border: 1px solid var(--line); box-shadow: var(--shadow); }.teacher-gate-side { background: linear-gradient(155deg,#2c294f,#5946b4); padding: 36px; color: white; display: flex; flex-direction: column; justify-content: space-between; }.teacher-gate-side h2 { font-size: 26px; letter-spacing: -.05em; line-height: 1.2; margin: 17px 0 10px; }.teacher-gate-side p { color: #d6d2ef; font-size: 10px; line-height: 1.7; margin: 0; }.gate-illustration { font-size: 56px; opacity: .72; }.teacher-gate-form { padding: 34px; }.teacher-gate-form h2 { font-size: 20px; margin: 0 0 8px; letter-spacing: -.04em; }.teacher-gate-form > p { font-size: 10px; line-height: 1.65; color: var(--muted); margin: 0 0 20px; }.field-wrap { margin-bottom: 13px; }.field-wrap label { display: block; margin: 0 0 6px; font-size: 9px; font-weight: 800; color: #65657d; }.field { width: 100%; border: 1px solid #e4e2ed; border-radius: 11px; padding: 12px 13px; outline: none; color: var(--ink); background: white; font-size: 11px; }.field::placeholder { color: #aaa9b9; }.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }.form-error { color: #b8505b; font-size: 9px; min-height: 14px; margin: 8px 0; }.form-tabs { display: flex; gap: 7px; padding: 4px; border-radius: 12px; background: #f4f3f8; margin: 17px 0 19px; }.form-tab { flex: 1; border: 0; border-radius: 9px; color: var(--muted); background: transparent; padding: 9px; font-size: 9px; font-weight: 800; }.form-tab.active { color: var(--purple-dark); background: white; box-shadow: 0 2px 8px rgba(35,31,67,.07); }
+.modal-backdrop { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 20px; background: rgba(24,22,45,.48); backdrop-filter: blur(7px); }.modal-backdrop.hidden { display: none; }.modal-card { width: min(100%,480px); max-height: 90vh; overflow: auto; background: white; border-radius: 23px; padding: 28px; position: relative; box-shadow: 0 30px 80px rgba(22,19,55,.3); }.modal-close { position: absolute; right: 17px; top: 13px; border: 0; background: #f4f3f8; color: #77778e; font-size: 22px; width: 31px; height: 31px; border-radius: 10px; }.modal-card h2 { font-size: 20px; letter-spacing: -.04em; margin: 0 34px 7px 0; }.modal-card > div > p { font-size: 10px; color: var(--muted); line-height: 1.7; margin: 0 0 18px; }.key-reveal { border: 1px dashed #9c8bec; background: #f7f5ff; border-radius: 15px; padding: 15px; text-align: center; margin: 16px 0; }.key-reveal small { display: block; color: var(--muted); font-size: 8px; text-transform: uppercase; letter-spacing: .1em; }.key-reveal strong { display: block; margin-top: 6px; color: var(--purple-dark); font-size: 20px; letter-spacing: .06em; }.key-warning { color: #98672c!important; background: #fff8e9; border-radius: 10px; padding: 10px 12px; }
+.toast { position: fixed; bottom: 22px; left: 50%; transform: translate(-50%,20px); opacity: 0; pointer-events: none; z-index: 50; color: white; background: #292744; border-radius: 12px; padding: 12px 16px; font-size: 10px; box-shadow: var(--shadow); transition: .2s; max-width: min(90vw,500px); text-align: center; }.toast.show { opacity: 1; transform: translate(-50%,0); }
+.loading { display: grid; place-items: center; min-height: 220px; color: var(--muted); font-size: 12px; }.loading::before { content:''; width:24px; height:24px; border:2px solid #e7e3fb; border-top-color:var(--purple); border-radius:50%; animation:spin .8s linear infinite; margin-bottom:10px; }@keyframes spin { to { transform:rotate(360deg); } }
+.info-list { display: grid; gap: 10px; margin: 18px 0; }.info-row { display: flex; align-items: flex-start; gap: 10px; color: #55566f; font-size: 10px; line-height: 1.65; }.info-check { color: #2a9b83; font-weight: 900; }
+.skill-tags { display:flex; flex-wrap:wrap; gap:6px; }.skill-tag { background:#f2f1f7; border-radius:20px; padding:7px 9px; color:#66677f; font-size:8px; font-weight:800; }
+.practice-intro { display:flex; align-items:center; justify-content:space-between; gap:18px; background:linear-gradient(110deg,#eeebff,#f6f4ff 55%,#e8f7f2); border-radius:23px; padding:24px 28px; margin-bottom:28px; }.practice-intro h2 { margin:0 0 5px; font-size:21px; letter-spacing:-.04em; }.practice-intro p { margin:0; color:var(--muted); font-size:10px; line-height:1.7; }.practice-bubble { width:74px;height:74px;flex:0 0 auto;display:grid;place-items:center;border-radius:23px;background:rgba(255,255,255,.75);color:var(--purple);font-size:24px;font-weight:800;box-shadow:0 8px 20px rgba(61,52,123,.08); }
+
+@media (max-width: 960px) {
+  .topbar { gap: 16px; }.main-nav { gap: 0; }.nav-link { padding: 10px 11px; }.hero { grid-template-columns: 1fr .8fr; }.hero-art { min-height: 330px; }.test-grid { grid-template-columns: repeat(2,1fr); }.quiz-layout { grid-template-columns: 1fr; }.quiz-side { grid-template-columns: 1fr 1fr; }.reading-pane { max-height: 270px; }.teacher-stats,.stats-row { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 680px) {
+  .topbar { height: 68px; padding: 0 16px; justify-content: space-between; }.main-nav { display:none; position:absolute; left:0; right:0; top:67px; padding:10px 16px 15px; background:white; border-bottom:1px solid var(--line); box-shadow:0 14px 24px rgba(40,35,85,.07); }.main-nav.open { display:flex; flex-direction:column; align-items:stretch; }.nav-link { text-align:left; }.account-area { margin-left:auto; }.account-name { display:none; }.menu-toggle { display:flex; width:34px;height:34px;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:0;border-radius:11px;background:#f4f3f9; }.menu-toggle span { width:15px;height:2px;border-radius:2px;background:#5e5d78; }
+  .page-shell { padding: 28px 16px 48px; }.hero { display:flex;flex-direction:column;min-height:0; }.hero-copy { padding:30px 24px 9px; }.hero-copy h1 { font-size:41px; }.hero-copy p { font-size:11px; }.hero-art { min-height:250px; }.mascot { transform:scale(.82); transform-origin:center top; margin-top:2px; }.hero-art::before { width:270px;height:270px; }.orbit { transform:scale(.75) rotate(-28deg); }.orbit.two { transform:scale(.75) rotate(33deg); }.stats-row { gap:8px; }.stat-card { padding:12px; gap:8px; }.stat-icon { width:30px;height:30px;border-radius:10px; }.stat-card strong { font-size:14px; }.stat-card span:last-child { font-size:8px; }.section-heading { margin:38px 0 16px; }.section-heading h2 { font-size:18px; }.section-heading p { max-width:260px; line-height:1.5; }.test-grid,.feature-grid { grid-template-columns:1fr; }.test-card { padding:19px; }.test-card h3 { margin-top:14px; }.page-head { align-items:start; flex-direction:column; }.quiz-main { padding:18px; }.quiz-top { align-items:flex-start; }.quiz-top .pill { white-space:normal; }.question-text { font-size:17px; }.quiz-bottom { flex-wrap:wrap; }.question-dots { order:3;width:100%; }.quiz-side { grid-template-columns:1fr; }.reading-pane { max-height:300px; }.result-hero { grid-template-columns:auto 1fr; gap:15px; padding:18px; }.score-ring { width:72px;height:72px; }.score-ring strong { font-size:18px; }.result-hero h2 { font-size:17px; }.result-score-text { grid-column:1/-1; text-align:left; display:flex; align-items:baseline; gap:8px; }.result-score-text strong { font-size:20px; }.recommend-grid { grid-template-columns:1fr; }.teacher-hero { flex-direction:column;align-items:flex-start;padding:23px; }.teacher-hero h1 { font-size:25px; }.class-code-box { width:100%; }.teacher-stats { grid-template-columns:repeat(2,1fr);gap:8px; }.teacher-stat { padding:12px; }.teacher-stat strong { font-size:18px; }.report-toolbar { flex-direction:column;align-items:stretch; }.report-actions { flex-wrap:wrap; }.search-input { width:100%; }.teacher-gate { grid-template-columns:1fr; }.teacher-gate-side { min-height:180px;padding:24px; }.gate-illustration { display:none; }.teacher-gate-form { padding:24px; }.site-footer { flex-wrap:wrap;gap:10px;padding:16px; }.site-footer > span { width:100%;order:3; }.footer-about { margin-left:auto; }.modal-card { padding:24px 19px; }
+}
+.data-table-card { padding:10px; margin-top:14px; border:1px solid #ebe9f3; border-radius:11px; background:#fbfaff; }.data-table-card > strong { display:block; font-size:9px; margin-bottom:7px; }.mini-table { width:100%; border-collapse:collapse; font-size:8px; }.mini-table th,.mini-table td { padding:6px 8px; text-align:left; border-bottom:1px solid #eeedf4; }.mini-table th { color:#77778e; font-size:7px; text-transform:uppercase; letter-spacing:.07em; }.mini-table tr:last-child td { border-bottom:0; }
+.progress-native { width:100%;height:6px;appearance:none;border:0;border-radius:6px;background:#f0eff5;overflow:hidden; }.progress-native::-webkit-progress-bar { background:#f0eff5; }.progress-native::-webkit-progress-value { background:linear-gradient(90deg,#765ee9,#45b69b);border-radius:6px; }.progress-native::-moz-progress-bar { background:linear-gradient(90deg,#765ee9,#45b69b);border-radius:6px; }
+.integrity-notice { margin-top:16px; padding:13px 15px; border:1px solid #ded8ff; border-radius:13px; background:#f3f0ff; color:#5546a1; font-size:10px; line-height:1.65; }
+.integrity-chip { display:inline-block; border-radius:8px; padding:5px 8px; background:#fff1e5; color:#9a5427; font-size:9px; font-weight:800; white-space:nowrap; }
+.secure-exam .quiz-layout { user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+body.integrity-locked { background:#050507; }
+body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
+.integrity-cover[hidden] { display:none!important; }
+.integrity-cover { position:fixed; z-index:1000; inset:0; display:grid; place-items:center; overflow:auto; padding:24px; color:#f8f8fb; background:#050507; text-align:center; }
+.integrity-card { width:min(100%,420px); display:flex; flex-direction:column; align-items:center; }
+.integrity-mark { display:grid; place-items:center; width:54px; height:54px; margin-bottom:23px; border:1px solid #46444e; border-radius:18px; color:#a497fa; font-size:13px; box-shadow:0 0 34px rgba(112,86,232,.22); }
+.integrity-card .eyebrow { color:#a69bdc; letter-spacing:.12em; }
+.integrity-card h2 { margin:11px 0 9px; color:white; font-size:clamp(24px,5vw,31px); letter-spacing:-.04em; }
+.integrity-card p { margin:0 0 22px; color:#c5c4ce; font-size:13px; line-height:1.7; }
+.integrity-card .button { min-width:220px; min-height:47px; }
+.integrity-card small { margin-top:15px; color:#81808c; font-size:10px; line-height:1.55; }
+.page-shell { animation: page-enter .42s cubic-bezier(.2,.7,.2,1) both; }
+.test-card,.feature-card,.stat-card { animation: card-enter .48s both cubic-bezier(.2,.7,.2,1); }
+.test-card:nth-child(2),.feature-card:nth-child(2),.stat-card:nth-child(2) { animation-delay:.05s; }
+.test-card:nth-child(3),.feature-card:nth-child(3),.stat-card:nth-child(3) { animation-delay:.1s; }
+.test-card:nth-child(4),.stat-card:nth-child(4) { animation-delay:.15s; }
+.spark { animation: sparkle 3.2s ease-in-out infinite; }
+.spark.s2 { animation-delay:1.1s; }
+.button:active,.answer-option:active { transform:scale(.985); }
+:focus-visible { outline:3px solid rgba(112,86,232,.55); outline-offset:3px; }
+.static-mode-note { margin-top:24px; }
+@keyframes page-enter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@keyframes card-enter { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@keyframes sparkle { 0%,100% { opacity:.65; transform:scale(.9) rotate(-8deg); } 50% { opacity:1; transform:scale(1.12) rotate(8deg); } }
+@media (max-width:680px) {
+  .reading-pane p { font-size:13px; line-height:1.75; }
+  .reading-pane h4 { font-size:16px; }
+  .answer-option { font-size:14px; line-height:1.55; padding:14px; }
+  .question-head { font-size:12px; }
+  .side-card p,.test-card p,.feature-card p { font-size:12px; }
+  .test-meta .pill { font-size:10px; }
+  .quiz-bottom .button { min-height:42px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; }
+}
+@media print {
+  body { background:white; }.topbar,.site-footer,.report-actions,.back-link,.button,.toast,.modal-backdrop { display:none!important; }.page-shell { padding:0;max-width:none; }.teacher-hero { print-color-adjust:exact;-webkit-print-color-adjust:exact; }.report-panel,.teacher-stat { break-inside:avoid; }.report-table th,.report-table td { padding:8px; }.privacy-note { margin-top:18px; }
+}
+
+</style>
+  <script>window.BBJM_STATIC_MODE = true;</script>
+  <script>
+(function (root) {
+  const question = (skill, prompt, options, correct, explanation, level = "Қолдану") => ({
+    skill, prompt, options, correct, explanation, level
+  });
+
+  const tests = [
+    {
+      id: "n1", title: "Табиғат және жауапкершілік", subtitle: "Қысқы құстар · мектептегі су үнемі", color: "mint",
+      passages: [
+        {
+          title: "Қала құстарына қысқы қамқорлық", type: "Ақпараттық мәтін",
+          body: [
+            "Қыс түскенде бақ пен ауланың көрінісі өзгереді. Қар жерге түскен дәнді жауып, қатқан топырақтан жәндік табу қиындайды. Сол себепті кейбір құстар адам тұратын маңға жақындайды. Оларға көмектесу үшін жемсалғыш орнатуға болады. Бірақ көмек тұрақты әрі дұрыс болғанда ғана пайдалы.",
+            "Орнитологтар құстарға тұздалмаған күнбағыс дәнін, тарыны немесе сұлыны аз мөлшермен салуды ұсынады. Нанның қалдығын беру дұрыс емес: оның құрамындағы тұз құсқа зиян келтіруі мүмкін, ал ылғалданған нан тез көгереді. Жемсалғышты аптасына бір рет тазалап, ішіндегі азықты жаңартып тұрған жөн.",
+            "№18 мектептің экоклубы үш апта бойы бір бақтағы құстарды санады. Алғашқы аптада 12, екінші аптада 19, үшінші аптада 28 құс тіркелді. Оқушылар бұл өсімді жемсалғыштың әсері деп бірден қорытындыламады: ауа райы мен бақылау уақыты да есепке алынуы керек. Олар деректі қыс бойы жинауды жалғастырмақ."
+          ],
+          table: { caption: "Экоклуб тіркеген құстар", headers: ["Апта", "1", "2", "3"], rows: [["Құс саны", "12", "19", "28"]] }
+        },
+        {
+          title: "Суды үнемдейтін мектеп", type: "Мектеп жаңалығы",
+          body: [
+            "Мектептің экокеңесі үзіліс кезінде су шүмектерін бақылап көрді. Төрт шүмектен тамшылаған су қосылып, минутына орта есеппен 1,5 литр ысырап болатыны анықталды. Екі ұзақ үзіліс 10 минуттан созылса, сол уақытта босқа кеткен судың көлемін есептеуге болады.",
+            "Шаруашылық қызметкері ақаулы шүмектерді жөндеді. Оқушылар раковинаның жанына суды толық жабу керегін еске салатын шағын белгі қойды. Бір аптадан кейін қайта өлшегенде, тамшылаудан болған шығын тіркелмеді. Кеңес нәтижені тексеру үшін өлшеуді ай сайын қайталауды ұсынды.",
+            "Экокеңес жетекшісі: «Үнемдеу үлкен ұраннан емес, байқалған мәселені нақты әрекетпен шешуден басталады», — деді."
+          ]
+        }
+      ],
+      questions: [
+        question("Негізгі ақпарат", "Қар жауғаннан кейін құстардың қорек табуы неге қиындайды?", ["Қар жерде жатқан дәнді жауып, топырақтан жәндік іздеуді қиындатады.", "Құстар қыс бойы ұйқыға кетеді.", "Қалада өсімдіктер түгел қурап қалады.", "Құстар тек жылы елдерге көшеді."], 0, "Бірінші абзацта қардың дәнді жауып, қатқан топырақтан жәндік табуды қиындататыны нақты айтылған.", "Білу және түсіну"),
+        question("Себеп пен салдар", "Мәтінде нан қалдығын жемсалғышқа салмау ұсынылған. Оның екі себебі қандай?", ["Нан тым қымбат әрі сирек кездеседі.", "Тұзы құсқа зиян болуы және ылғал нанның көгеруі мүмкін.", "Нанды құстар мүлде жемейді.", "Нан жемсалғышты ауырлатып жібереді."], 1, "Мәтіндегі екі себеп те берілген: тұз құсқа зиян, ал суланған нан көгереді."),
+        question("Деректі түсіндіру", "Экоклубтың есебінде тіркелген құстар үш аптада барлығы қанша болды?", ["47", "59", "60", "66"], 1, "Кестедегі сандарды қосамыз: 12 + 19 + 28 = 59.", "Қолдану"),
+        question("Автор ұстанымы", "Экоклуб мүшелері құстар санының өсуін жемсалғышпен бірден байланыстырмады. Неліктен?", ["Санаққа ауа райы мен бақылау уақыты да әсер етуі мүмкін.", "Құстарды санауға тыйым салынған.", "Жемсалғыш үш аптада бір рет қана толтырылған.", "Оқушылар санау нәтижесін жоғалтып алған."], 0, "Автор басқа ықпалдарды да есепке алу керегін көрсетеді: дерекке сүйеніп, асығыс себептік қорытынды жасамау қажет.", "Жоғары деңгей"),
+        question("Сөз мағынасы", "Осы мәтіндегі «тұрақты көмек» тіркесі нені білдіреді?", ["Құстарға бір рет көп азық беру.", "Күн сайын бақылаусыз азық төгу.", "Жемді жүйелі салып, жемсалғышты таза ұстау.", "Жемсалғышты қыс ортасында алып тастау."], 2, "Мәтінде пайдалы көмектің шарттары ретінде азықты жүйелі салу мен тазалау аталған."),
+        question("Қорытынды жасау", "Оқушылар неліктен бақылауды қыс бойы жалғастырмақ?", ["Бірнеше апта дерегі құбылысты бағалауға әлі жеткіліксіз.", "Құстар тек қыстың соңында көрінеді.", "Олар мектепті жабуға дайындалып жүр.", "Алғашқы нәтижелерді кестеден өшіру керек."], 0, "Мәтінде ауа райы мен бақылау уақыты әсер етуі мүмкін делінген, сондықтан ұзақ бақылау сенімдірек қорытынды береді."),
+        question("Негізгі ой", "Бірінші мәтіннің негізгі ойына қай тұжырым сәйкес?", ["Құстарды қорғау үшін пайдалы, тұрақты әрекет пен мұқият бақылау керек.", "Құстарға тек нан берген дұрыс.", "Қалада қыста құс кездеспейді.", "Бір санақ кез келген құбылысты толық түсіндіреді."], 0, "Мәтін дұрыс азықтандыруды да, нәтижені асықпай бақылауды да ұсынады.", "Жоғары деңгей"),
+        question("Келесі оқиғаны болжау", "Экоклуб деректі ұзақ уақыт жинаса, қандай қорытынды жасауға мүмкіндігі артады?", ["Маусым мен ауа райының құстар санына ықпалын салыстыруға.", "Әр құстың жасын сыртынан анықтауға.", "Қаладағы барлық жануар санын дәл есептеуге.", "Жемнің түрі еш әсер етпейтінін дәлелдеуге."], 0, "Ұзақ мерзімді санақ маусымдық өзгерістерді және ауа райымен байланысты салыстыруға көмектеседі.", "Жоғары деңгей"),
+        question("Ақпаратты қолдану", "Үзілістердегі су шығынын қалай есептеу керек?", ["1,5 × 10 = 15 литр", "1,5 × 20 = 30 литр", "4 × 10 = 40 литр", "1,5 + 20 = 21,5 литр"], 1, "Екі үзіліс 10 минуттан: 20 минут. Минутына 1,5 литр болғандықтан, 1,5 × 20 = 30 литр.", "Қолдану"),
+        question("Себеп пен салдар", "Шүмекті жөндегеннен кейін су ысырабы неге тоқтады?", ["Оқушылар суды ішуді қойды.", "Ақаудың көзі жойылып, тамшылау тоқтады.", "Үзілістер қысқарды.", "Су есептегішті алып тастады."], 1, "Мәтінде ақаулы шүмектер жөнделген соң тамшылаудан болған шығын тіркелмегені айтылады."),
+        question("Автор мақсаты", "Екінші мәтіннің мақсаты қандай?", ["Мектептегі байқалған мәселені, қабылданған әрекетті және нәтижені хабарлау.", "Суды тазартудың химиялық жолын түсіндіру.", "Оқушыларды су ішпеуге шақыру.", "Қаланың су қорын картадан көрсету."], 0, "Мәтін нақты бақылау, жөндеу, еске салғыш белгі және кейінгі өлшеу туралы жаңалық береді."),
+        question("Дәлелді бағалау", "Суды үнемдеу жұмысының нәтижесін тексеруге қай дерек көбірек көмектеседі?", ["Белгінің түсі туралы пікір.", "Жөндеуге дейінгі және кейінгі өлшеу нәтижелері.", "Оқушылардың үзілісте сөйлескені.", "Мектеп ауласының көлемі."], 1, "Өлшеулерді салыстыру әрекеттің нәтижесін тексеруге тікелей дәлел болады.", "Жоғары деңгей"),
+        question("Мәтін құрылымы", "Екінші мәтіндегі «Бір аптадан кейін қайта өлшегенде...» сөйлемі қандай қызмет атқарады?", ["Нәтижені көрсетеді.", "Мәселенің себебін жоққа шығарады.", "Оқиға өтетін орынды таныстырады.", "Тақырыпты ауыстырады."], 0, "Бұл сөйлем жөндеуден кейінгі бақылау нәтижесін баяндайды."),
+        question("Астарлы мағына", "«Үнемдеу үлкен ұраннан емес...» деген ой нені меңзейді?", ["Нақты мәселені көріп, қолдан келетін әрекет жасау маңызды.", "Ұран айту әрдайым зиян.", "Суды үнемдеу мүмкін емес.", "Мәселені тек мамандар шеше алады."], 0, "Жетекші үнемдеуді нақты бақылау мен іске асатын қадамнан бастау керек деп отыр.", "Жоғары деңгей"),
+        question("Екі мәтінді салыстыру", "Екі мәтіндегі экологиялық әрекеттерді біріктіретін ортақ тәсіл қайсы?", ["Алдымен бақылау жасап, содан кейін нәтижені тексеру.", "Бір рет әрекет жасап, өлшеуден бас тарту.", "Барлық мәселені тек ақпараттық белгімен шешу.", "Құстар мен суды бірдей азықтандыру."], 0, "Бірінші мәтінде санақ жалғасады, екіншісінде жөндеуден кейін қайта өлшеу жүргізілген."),
+      ]
+    },
+    {
+      id: "n2", title: "Ақпаратты тексеру", subtitle: "Желі жазбасы · кітапхана хабарландыруы", color: "blue",
+      passages: [
+        {
+          title: "Желіде тараған дерекке кідір", type: "Публицистикалық мәтін",
+          body: [
+            "Сыныптың ортақ чатында «ертең қаладағы барлық мектепте сабақ болмайды» деген хабарлама тарады. Жазбаның астында ресми белгі де, хабардың шыққан күні де көрсетілмеген. Бірнеше оқушы оны басқа топқа көшіріп үлгерді.",
+            "Айша алдымен мектептің ресми парақшасын қарады. Онда өзгеріс туралы хабар болмады. Кейін ол сынып жетекшісінен сұрап, қалалық білім бөлімінің жарияланымын тексерді. Сабақ тоқтатылатыны расталмады. Айша чатқа: «Әзірге ресми дерек жоқ. Бөліспес бұрын дереккөз бен жарияланған күнін тексерейік», — деп жазды.",
+            "Желіде сенімді көрінетін сөйлемнің өзі дәлел бола алмайды. Ақпараттың авторын, күнін және бастапқы дереккөзін табу керек. Маңызды хабарды бір-бірінен тәуелсіз ресми арналардан салыстырған жөн. Қате мәліметті түзеткенде оны қайта таратпай, тексерілген сілтемені ұсыну пайдалы."
+          ]
+        },
+        {
+          title: "Жасөспірімдерге арналған кітапхана кеші", type: "Хабарландыру",
+          body: [
+            "Қалалық кітапхана 9-сынып оқушыларын «Оқырман зертханасы» кешіне шақырады. Қатысушылар қысқа мәтінді оқып, дерек пен пікірді ажырату, автор ойын дәлелмен түсіндіру тапсырмаларын орындайды.",
+            "Күні: 18 сәуір, сағат 16:00–17:30. Өтетін орны: №2 оқу залы. Қатысу тегін. Залда 24 орын бар. Алдын ала тіркелу 16 сәуірге дейін кітапхананың сайтында жүргізіледі. Тіркелген адамға растау хаты келеді.",
+            "Өткен айда кітапхана осы форматтағы алғашқы кешті өткізді: 30 орынның 27-сі толды. Қатысушылардың пікірінде мәтінді талқылау бөлігі пайдалы деп жиі аталды. Ұйымдастырушылар келесі кеште де талқылауға көбірек уақыт бөлмек."
+          ],
+          table: { caption: "Өткен кеш туралы", headers: ["Көрсеткіш", "Саны"], rows: [["Орын саны", "30"], ["Қатысқан адам", "27"]] }
+        }
+      ],
+      questions: [
+        question("Ақпарат көзін бағалау", "Айша ең алдымен қандай әрекет жасады?", ["Хабарды басқа чатқа жіберді.", "Мектептің ресми парақшасын тексерді.", "Сыныптастарынан дауыс жинады.", "Жазбаның авторын өзі ойлап тапты."], 1, "Екінші абзацта Айшаның алдымен мектептің ресми парақшасын қарағаны жазылған.", "Білу және түсіну"),
+        question("Дәлел", "Чаттағы хабардың расталмағанын көрсететін белгі қайсы?", ["Онда сабақ туралы айтылған.", "Жазбада ресми белгі мен жарияланған күн жоқ.", "Оны бірнеше оқушы көрген.", "Хабарлама қысқа жазылған."], 1, "Алғашқы абзац дәлелдің жоқтығын: ресми белгі де, күні де көрсетілмегенін атайды."),
+        question("Себеп пен салдар", "Қате хабарды қайта-қайта бөлісу қандай қауіп тудыруы мүмкін?", ["Оның шындық сияқты қабылдануына және қажетсіз абыржуға.", "Мектептің ресми парақшасы автоматты түрде жаңаруына.", "Тіркелу мерзімінің ұзартылуына.", "Кітапханадағы орын санының көбеюіне."], 0, "Бірнеше рет тараған расталмаған ақпарат адамдарды жаңылыстырып, абыржу туғызуы мүмкін.", "Жоғары деңгей"),
+        question("Автор кеңесі", "Маңызды хабарды тексерудің ең дұрыс жолы қайсы?", ["Оны көп адам жібергенін дәлел деп қабылдау.", "Авторды, күнін, бастапқы көзін тексеріп, тәуелсіз ресми арналармен салыстыру.", "Тақырыптағы леп белгісіне қарау.", "Тек таныс адамның пікірін сұрау."], 1, "Мәтін авторды, күнді, бастапқы дереккөзді тексеріп, ақпаратты ресми арналармен салыстыруға кеңес береді."),
+        question("Сөз мағынасы", "Мәтіндегі «дереккөз» сөзінің мағынасы қайсы?", ["Ақпарат алынған бастапқы орын немесе материал.", "Хабарды оқыған адамның көңіл күйі.", "Жазбадағы суреттің түсі.", "Телефондағы бос жад көлемі."], 0, "Дереккөз — мәліметтің қайдан алынғанын көрсететін бастапқы ақпарат орны."),
+        question("Автор мақсаты", "Бірінші мәтін оқырманға не үйретеді?", ["Желіде кездескен мәліметті сын тұрғысынан тексеруді.", "Барлық желідегі жазбаны бірден өшіруді.", "Мектеп жаңалығын тек ауызша таратуды.", "Ресми парақшаларды пайдаланбауды."], 0, "Мәтіннің негізгі кеңесі — ақпаратты бөліспес бұрын тексеру."),
+        question("Көзқарасты түсіну", "Айша чатқа тексерілген сілтеме ұсынуды не үшін айтады?", ["Жалған мәліметті қайталамай, адамдарға сенімді ақпаратқа жетуге көмектесу үшін.", "Чаттағы әңгімені тоқтату үшін.", "Кітапханаға жарнама жасау үшін.", "Хабардың авторын жазалау үшін."], 0, "Тексерілген сілтеме қате ақпаратты қайта көшірмей-ақ түзетуге мүмкіндік береді."),
+        question("Хабарландырудан ақпарат табу", "Кешке қатысқысы келген оқушы қай күнге дейін тіркелуі керек?", ["16 сәуірге дейін.", "18 сәуірге дейін.", "17 сәуірге дейін.", "Кеш өткеннен кейін."], 0, "Хабарландыруда алдын ала тіркелу 16 сәуірге дейін делінген."),
+        question("Деректі түсіндіру", "Өткен кеште бос қалған орын саны қанша?", ["3", "24", "27", "30"], 0, "30 орынның 27-сі толған: 30 − 27 = 3 орын бос қалған."),
+        question("Мәтін түрі", "Екінші мәтіннің негізгі қызметі қандай?", ["Оқырманға іс-шараның уақыты, орны және тіркелу шартын хабарлау.", "Кітапхана тарихын көркем баяндау.", "Желі қауіпсіздігі туралы пікірталас өткізу.", "Өткен айдағы кешке қатысушыларды марапаттау."], 0, "Күн, уақыт, орын, ақы және тіркелу мерзімі берілгендіктен, бұл — хабарландыру."),
+        question("Қорытынды жасау", "Қатысушылар пікірінде талқылау пайдалы делінген соң ұйымдастырушылар не істемек?", ["Келесі кеште талқылауға көбірек уақыт бөлмек.", "Кітапхананы біржола жаппақ.", "Кешті тек мұғалімдерге өткізбек.", "Орын санын 27-ге қысқартпақ."], 0, "Соңғы сөйлемде ұйымдастырушылар келесі жолы талқылауға көбірек уақыт бөлетінін айтады."),
+        question("Жанама ақпарат", "Залдағы орын саны шектеулі болғандықтан, ең орынды әрекет қандай?", ["Растау хатын күтіп, алдын ала тіркелу.", "Кеш басталған соң ғана бару.", "Тіркелу мерзімін елемеу.", "Басқа оқушының атынан тіркелу."], 0, "24 орын ғана бар және тіркелген адамға растау хаты келеді, сондықтан ертерек тіркелген дұрыс."),
+        question("Деректі түсіндіру", "30 орынның 27-сі толса, орындардың қандай бөлігі пайдаланылған?", ["90%", "70%", "27%", "3%"], 0, "27 ÷ 30 = 0,9, яғни орындардың 90%-ы пайдаланылған.", "Қолдану"),
+        question("Екі мәтінді салыстыру", "Екі мәтін де ақпаратты жауапкершілікпен қолданудың қай қырын көрсетеді?", ["Алдымен маңызды мәліметті тексеріп, содан кейін әрекет ету.", "Ақпаратты мүмкіндігінше тез тарату.", "Тек таныстардан алынған хабарға сену.", "Кез келген хабарды ұзақ мәтінге айналдыру."], 0, "Бірінші мәтін хабарды растауды, екіншісі нақты уақыт пен тіркелу шартын оқып алуды ұсынады."),
+        question("Негізгі ой", "Екі мәтінді байланыстыратын ортақ дағды қайсы?", ["Мәліметті мұқият оқып, сенімді негізге сүйеніп шешім қабылдау.", "Кітапханаға жиі бару.", "Барлық ақпаратты жаттап алу.", "Көп адаммен бір уақытта сөйлесу."], 0, "Екі жағдайда да оқырман деректі түсініп, оны тексеріп барып әрекет етеді.", "Жоғары деңгей")
+      ]
+    },
+    {
+      id: "n3", title: "Мұра және жаңғыру", subtitle: "Домбыра шеберханасы · цифрлық архив", color: "amber",
+      passages: [
+        {
+          title: "Күйдің үнін іздеген шеберхана", type: "Көркем-танымдық мәтін",
+          body: [
+            "Әли атасының ескі домбырасын мектептегі шағын көрмеге алып келді. Қоңыр қаптың бұрыштары тозған, шанағында жіңішке сызат бар еді. Бірақ атасы аспапты қолына алған сайын, үй ішін бір сәтке басқа уақытқа жетелейтін күй тартатын.",
+            "Шебер домбыраны қарап шығып: «Ағаштың әр сызығы — өскен жерінің ізі, ал дыбысы — оны жасаған адамның есебі», — деді. Ол сызатты асықпай бекітіп, ішектердің керілуін тексерді. Әлиден атасының күйді кімнен үйренгенін сұрады. Әли әуелі білмейтінін айтты, кейін үйдегілерден сұрауға уәде берді.",
+            "Көрме ашылғанда Әли домбыраның жанына қысқа жазба қойды: аспапты атасына оның ұстазы сыйлаған екен. Келушілер күйді тыңдап қана қоймай, домбыраның жолын да оқи алды. Әли үшін ескі аспап енді зат қана емес, бірнеше ұрпақты жалғаған әңгіме болды."
+          ]
+        },
+        {
+          title: "Естелікті цифрлық архивте сақтау", type: "Ақпараттық мақала",
+          body: [
+            "Аудандық кітапхана ауыл тұрғындарының ескі фотосуреттері мен қысқа естеліктерін цифрлық архивке жинап жатыр. Жобаға сурет қана емес, оны кім түсіргені, қай жылы және қай жерде түсірілгені туралы мәлімет те тіркеледі. Бұл белгілер кейін суретті іздеуді жеңілдетеді.",
+            "Әр материал иесінің келісімімен көшіріледі. Кітапхана қызметкері түпнұсқаны иесіне қайтарады, ал цифрлық көшірмені екі бөлек сақтау құрылғысына жазады. Бір нұсқасы істен шықса, екіншісі деректі жоғалтпауға көмектеседі. Жобаға түскен әр естелік бірден жарияланбайды: алдымен аты-жөні мен рұқсат шарттары тексеріледі.",
+            "Ұйымдастырушылар архивке қосылған материалдар жергілікті тарихты толықтыратынын айтады. Дегенмен цифрлық көшірме түпнұсқаның орнын түгел баспайды: қағаздың, қолтаңбаның, заттың өзіндегі белгілердің де тарихи мәні болуы мүмкін."
+          ]
+        }
+      ],
+      questions: [
+        question("Кейіпкер әрекеті", "Әли әуелі нені білмейтінін мойындады?", ["Атасының күйді кімнен үйренгенін.", "Домбыраны кім жасағанын.", "Көрменің қай күні ашылатынын.", "Шеберхананың қайда орналасқанын."], 0, "Екінші абзацта шебер сұрағанда Әли күйді кімнен үйренгенін білмейтінін айтады."),
+        question("Кейіпкер уәжі", "Әли неге үйдегілерден сұрауға уәде берді?", ["Домбыраның тарихын нақтылап, көрмеге дұрыс мәлімет қосу үшін.", "Шеберге жаңа ішек сатып алу үшін.", "Көрмені тоқтату үшін.", "Аспапты үйден алып кетпеу үшін."], 0, "Көрмеге қоятын жазбаны толықтыру үшін аспаптың тарихын анықтауға тырысты."),
+        question("Бейнелі сөз", "«Үй ішін бір сәтке басқа уақытқа жетелейтін» тіркесі нені білдіреді?", ["Күй тыңдаушыларға өткен шақты елестетеді.", "Домбыра бөлмеден бөлмеге өздігінен жүреді.", "Үйдің сағаты тоқтап қалады.", "Аспап тек ескі үйде ғана дыбыс шығарады."], 0, "Бұл — күйдің естелік пен өткен оқиғаны елестететінін білдіретін бейнелі тіркес."),
+        question("Себеп пен салдар", "Шебер неге Әлиден атасының күйді кімнен үйренгенін сұрады?", ["Аспап туралы әңгімеге оның шығу тарихын қосу үшін.", "Әлиді көрмеден шығару үшін.", "Домбыраны сатып алу бағасын білу үшін.", "Күйдің дыбысын өшіру үшін."], 0, "Сұрақ аспаптың иесі мен күй дәстүрінің жалғасуын анықтауға бағытталған."),
+        question("Негізгі ой", "Бірінші мәтінде домбыраның қандай қырына басымдық берілген?", ["Оның ұрпақ арасындағы естелік пен байланысты сақтайтынына.", "Оның ең қымбат аспап екеніне.", "Оны тек көрмеде қолдануға болатынына.", "Ағаштың түсі дыбыстан маңызды екеніне."], 0, "Соңғы абзацта домбыра бірнеше ұрпақты жалғаған әңгіме ретінде сипатталады."),
+        question("Болжау", "Әли үйдегілерден қосымша дерек алса, келесіде не істей алады?", ["Көрмедегі жазбаны нақты мәліметпен толықтыра алады.", "Домбыраны цифрлық файлға айналдыра алады.", "Шеберхананы кітапханаға көшіре алады.", "Күйдің орнына ауа райын өлшей алады."], 0, "Ол үйдегілерден сұрауға уәде берген; алынған дерек көрме мәтінін толықтыруға көмектеседі."),
+        question("Сөз мағынасы", "Мәтіндегі «қоңыр қап» тіркесі нені сипаттайды?", ["Домбыра салынған күңгірт түсті қабын.", "Көрмедегі музыкалық бағдарламаны.", "Шебердің жұмыс үстелін.", "Күйдің жылдамдығын."], 0, "Бұл тіркес аспаптың сыртқы қабын сипаттап тұр."),
+        question("Автор көзқарасы", "Автор ескі домбыраны қалай бағалайды?", ["Тарихы мен адамдар арасындағы байланысты сақтайтын құнды мұра ретінде.", "Қолдануға жарамсыз ескі бұйым ретінде.", "Тек сәндік зат ретінде.", "Жаңа аспаптан міндетті түрде артық зат ретінде."], 0, "Мәтін домбыраның жеке отбасы тарихын ұрпаққа жеткізетін мәнін көрсетеді.", "Жоғары деңгей"),
+        question("Ақпаратты табу", "Цифрлық архив материалмен бірге қандай деректерді тіркейді?", ["Түсірген адамын, уақытын және орнын.", "Суретке түскен адамның мінезін.", "Файлдың түсін ғана.", "Материалды көргендердің бағасын."], 0, "Бірінші абзацта автор, жыл және орын туралы белгі тіркелетіні айтылған."),
+        question("Себеп пен салдар", "Көшірмені екі бөлек құрылғыда сақтау не үшін қажет?", ["Бір құрылғы істен шықса, дерек жоғалмауы үшін.", "Суреттің түсін өзгерту үшін.", "Екі көшірмені де жариялау үшін.", "Түпнұсқаны иесіне бермеу үшін."], 0, "Бір көшірме жоғалса немесе құрылғы бұзылса, екіншісі сақтық нұсқа болады."),
+        question("Қауіпсіздік пен келісім", "Материалдың иесінен келісім алу нені қамтамасыз етеді?", ["Жеке материалды рұқсатсыз көшіру мен жариялаудан қорғайды.", "Фотосуреттің түсін жақсартады.", "Архивтің көлемін азайтады.", "Суреттің түсірілген жылын өзгертеді."], 0, "Келісім материал иесінің рұқсатын және жариялау шарттарын сақтауға көмектеседі."),
+        question("Автор ұстанымы", "Мәтін авторы цифрлық көшірме туралы қандай пікір айтады?", ["Ол пайдалы, бірақ түпнұсқаның барлық белгісін алмастыра алмайды.", "Ол әрдайым түпнұсқадан артық.", "Оны ешқашан сақтау қажет емес.", "Ол жергілікті тарихқа қатысы жоқ."], 0, "Соңғы сөйлемде цифрлық нұсқаның көмегі мойындалып, түпнұсқадағы белгілердің де мәні бар делінеді."),
+        question("Мәтін түрін анықтау", "Екінші мәтінге тән белгі қайсы?", ["Жоба тәсілдерін түсіндіріп, пайдалы және шектеулі қырларын бірге көрсету.", "Тек кейіпкерлердің диалогын беру.", "Оқиға желісін шешімсіз қалдыру.", "Тек өлең жолдарымен жазылу."], 0, "Мақала жобаның қалай жұмыс істейтінін және цифрлық көшірменің шегін түсіндіреді."),
+        question("Екі мәтінді салыстыру", "Екі мәтінде де мұраны сақтаудың қандай ортақ жолы көрінеді?", ["Зат немесе дерекпен бірге оның тарихын да тіркеу.", "Ескі материалдың бәрін жою.", "Тарихты тек ауызша қалдыру.", "Түпнұсқаны ешкімге көрсетпеу."], 0, "Көрмеде домбыраның кімнен жеткені жазылады, архивте суреттің авторы, жылы, орны көрсетіледі."),
+        question("Қорытынды жасау", "Екі мәтіннен қандай тұжырым шығаруға болады?", ["Мұраны сақтау үшін материалдық нысан да, оған қатысты сенімді әңгіме де маңызды.", "Цифрлық сақтау барлық естелікті қажетсіз етеді.", "Көрмеге тек жаңа заттар қойылады.", "Отбасылық тарихты зерттеуге болмайды."], 0, "Екі мәтін заттың өзін сақтаумен қатар оның шығу тарихын жеткізудің маңызды екенін көрсетеді.", "Жоғары деңгей")
+      ]
+    },
+    {
+      id: "n4", title: "Қала, климат және дерек", subtitle: "Жаңбыр бағы · ауаны бақылау", color: "violet",
+      passages: [
+        {
+          title: "Жаңбыр бағына орын бар ма?", type: "Ғылыми-көпшілік мәтін",
+          body: [
+            "Қатты жаңбырдан кейін мектеп ауласындағы алаңқайда су жиналып қалатын. Биология пәнінің мұғалімі мен оқушылар бұл жерге жаңбыр бағы жобасын ұсынды. Жаңбыр бағы — жауын суын уақытша жинап, топыраққа сіңіруге арналған шағын ойыс көгалды аумақ.",
+            "Жобаға сай ойысқа су сүйгіш жергілікті өсімдіктер егілді, астына құм мен қиыршықтас қабаты төселді. Бұл қабаттар судың топыраққа біртіндеп өтуіне көмектеседі. Жаңбыр бағы суды бір сәтте жоқ қылмайды және кез келген нөсерге толық кепіл бермейді; оның мақсаты — кәдімгі жауыннан кейінгі ағынды азайтып, аулада судың тұрып қалуын баяулату.",
+            "Оқушылар жобаны орнатқанға дейін және кейін жауыннан соң жиналған суды өлшеді. Үш бірдей жаңбырдан кейінгі орташа көрсеткіш бастапқы 40 литрден 26 литрге төмендеді. Команда бұл нәтиже үміт күттіретінін, бірақ әртүрлі маусымда бақылауды жалғастыру керегін жазды."
+          ],
+          table: { caption: "Жауыннан кейін өлшенген су", headers: ["Кезең", "Орташа көлем"], rows: [["Жобаға дейін", "40 л"], ["Жоба енгізілген соң", "26 л"]] }
+        },
+        {
+          title: "Ауаның сапасын қалай оқимыз?", type: "Түсіндірме мәтін",
+          body: [
+            "Мектеп оқушылары аулаға шағын ауа датчигін қойды. Құрылғы белгілі бір бөлшектердің ауадағы мөлшерін әр сағат сайын тіркейді. Бір күндік көрсеткіш ауаның сапасы туралы пайдалы белгі береді, бірақ ол бүкіл қаладағы жағдайды толық сипаттамайды.",
+            "Датчиктің орны, желдің бағыты, жаңбыр және көлік қозғалысы өлшемге әсер етуі мүмкін. Сондықтан зерттеушілер бір ғана санға сүйенбей, бірнеше күннің дерегін салыстырады. Олар құралдың нұсқаулығын сақтап, оны түтін шығатын құбырдың дәл жанына қоймады: мұндай орын жалпы ауаны емес, бір көзге тым жақын жағдайды ғана көрсетеді.",
+            "Оқушылар өлшемдерді жергілікті ауа райы деректерімен қатар қарап, қандай жағдайда көрсеткіш өзгеретінін талқылады. Олар құрылғының нәтижесін дәрігерлік қорытынды деп көрсетпей, бақылау дерегі ретінде ұсынды."
+          ]
+        }
+      ],
+      questions: [
+        question("Ұғымды түсіну", "Жаңбыр бағының негізгі қызметі қандай?", ["Жауын суын уақытша жинап, топыраққа сіңуін жеңілдету.", "Жаңбырды тоқтату.", "Ауладағы барлық суды ауызсуға айналдыру.", "Қарды бірден еріту."], 0, "Мәтінде жаңбыр бағы жауын суын жинап, топыраққа сіңіруге арналған ойыс аумақ деп анықталған."),
+        question("Себеп пен салдар", "Ойысқа құм мен қиыршықтас қабаты не үшін төселген?", ["Судың топыраққа біртіндеп өтуіне көмектесу үшін.", "Өсімдіктерді су өткізбейтін қабықпен жабу үшін.", "Жауын мөлшерін көбейту үшін.", "Ауаның температурасын өлшеу үшін."], 0, "Екінші абзац қабаттардың судың топыраққа біртіндеп өтуіне көмектесетінін түсіндіреді."),
+        question("Деректі талдау", "Жаңбырдан соң жиналған су көлемі қанша литрге азайды?", ["14 литрге", "26 литрге", "40 литрге", "66 литрге"], 0, "Бастапқы 40 литрден кейінгі 26 литрді азайтамыз: 40 − 26 = 14 литр."),
+        question("Дәлелді бағалау", "Неліктен оқушылар нәтижені «үміт күттіретін» деп атап, бақылауды жалғастырмақ?", ["Өлшеу үш жауынға ғана қатысты, ал маусымдық жағдайлар өзгеруі мүмкін.", "Су көлемі көбейген.", "Жоба әлі орнатылмаған.", "Олар ешқандай өлшеу жүргізбеген."], 0, "Үш бірдей жауыннан алынған орташа дерек алғашқы белгі береді, бірақ әр маусымның жағдайы бөлек болуы мүмкін."),
+        question("Сөз мағынасы", "Мәтіндегі «ағынды азайту» тіркесінің мәні қандай?", ["Жер бетімен жылдам ағатын судың көлемін кеміту.", "Жаңбыр суын қыздыру.", "Құбырдағы ауаның мөлшерін арттыру.", "Өсімдік тамырын қысқарту."], 0, "Бұл тіркес жауыннан кейін жер бетімен ағатын судың азаюын білдіреді."),
+        question("Шектеуді түсіну", "Автор жаңбыр бағы туралы қандай шектеуді атап өтеді?", ["Ол кез келген нөсерге толық кепіл бермейді.", "Оны тек үй ішінде орнатуға болады.", "Ол топыраққа су өткізбейді.", "Оған ешбір өсімдік отырғызылмайды."], 0, "Мәтінде жаңбыр бағының кез келген қатты нөсердің алдын алатынына кепіл жоқ екені ашық айтылған."),
+        question("Негізгі ой", "Бірінші мәтіннің негізгі ойына қайсысы сәйкес?", ["Шағын жасыл жоба судың жиналуын азайтуы мүмкін, бірақ нәтижені дерекпен бақылау қажет.", "Жаңбыр жауса, мектеп ауласында еш шара қолдануға болмайды.", "Өсімдік отырғызу су өлшеуді қажетсіз етеді.", "Бір өлшем бүкіл жылға қорытынды жасауға жеткілікті."], 0, "Мәтінде жобаның пайдасы көрсетіліп, бақылауды жалғастыру қажеттігі де ескертілген.", "Жоғары деңгей"),
+        question("Өлшеу әдісі", "Датчик көрсеткіші нені тіркейді?", ["Ауадағы белгілі бір бөлшектердің мөлшерін.", "Әр адамның денсаулық диагнозын.", "Қаладағы барлық көліктің санын.", "Жауын бағының тереңдігін."], 0, "Бірінші абзацта датчиктің ауадағы бөлшектер мөлшерін тіркейтіні жазылған."),
+        question("Зерттеу әдісі", "Зерттеушілер неліктен бірнеше күннің дерегін салыстырады?", ["Бір күндік өлшемге әсер ететін ауа райы мен басқа жағдайларды ескеру үшін.", "Датчикті мүлде қолданбау үшін.", "Бір көрсеткішті екі есе көбейту үшін.", "Құрылғының түсін тексеру үшін."], 0, "Жел, жаңбыр және көлік қозғалысы өзгеретіндіктен, бірнеше күннің дерегі сенімдірек көрініс береді."),
+        question("Дәлелді түсіну", "Датчикті түтін құбырының жанына қоймау неліктен маңызды?", ["Өлшем бір жердегі ерекше әсерді ғана көрсетіп, жалпы ауаны сипаттамай қалуы мүмкін.", "Құрылғы тек ғимарат ішінде істейді.", "Құбырдан жаңбыр жауады.", "Датчиктің экраны көрінбей қалады."], 0, "Құбырға тым жақын орын жалпы жағдайды емес, жеке көздің әсерін өлшейді."),
+        question("Автор ұстанымы", "Оқушылар нәтижені дәрігерлік қорытынды деп неге көрсетпейді?", ["Датчик бақылау дерегін береді, жеке медициналық диагноз қоймайды.", "Құрылғы ештеңе өлшемеген.", "Дәрігерлер ауа сапасын тексермейді.", "Ауа райы деректері құпия."], 0, "Мәтінде құрылғы көрсеткішін бақылау дерегі ретінде ғана ұсыну керегі айтылады."),
+        question("Себеп пен салдар", "Өлшемді ауа райы деректерімен қатар қараудың пайдасы қандай?", ["Көрсеткіш өзгерген кездегі сыртқы жағдайларды түсіндіруге көмектеседі.", "Датчикті ауыстырады.", "Желдің бағытын тоқтатады.", "Өлшем санын азайтады."], 0, "Жел мен жаңбырдың ықпалын салыстыру нәтижедегі өзгерістерді түсіндіруге көмектеседі."),
+        question("Мәтін мақсаты", "Екінші мәтін оқырманға қандай дағдыны ұсынады?", ["Өлшеудің шектеуін түсініп, деректі сақтықпен түсіндіруді.", "Бір санға қарап қалаға баға беруді.", "Датчикті кез келген жерге қоюды.", "Құрылғы дерегін медициналық кеңес ретінде қабылдауды."], 0, "Мәтін өлшеуді салыстыруды, орын мен ауа райының әсерін ескеруді үйретеді.", "Жоғары деңгей"),
+        question("Екі мәтінді салыстыру", "Екі зерттеу тобына ортақ дұрыс жұмыс қағидасы қандай?", ["Өлшеп, нәтижені салыстырып, деректің шегін ашық айту.", "Бір рет бақылап, себепті дәлелсіз жариялау.", "Тек өзіне ұнайтын нәтижені сақтау.", "Сандық деректі мүлде қолданбау."], 0, "Жаңбыр бағы тобы орташа мән мен шектеуді көрсетеді; датчик тобы бірнеше күнді және өлшеу орнын ескереді."),
+        question("Қорытынды жасау", "Қай тұжырым екі мәтіннің тәсілін дәл сипаттайды?", ["Дерек шешімге көмектеседі, бірақ оны жинау жағдайы мен шектеуін ескеру керек.", "Барлық өлшеу абсолютті дәл болады.", "Жасыл жоба ауадағы барлық бөлшекті жояды.", "Табиғи құбылысты бақылаудың қажеті жоқ."], 0, "Екі мәтінде де өлшеу пайдалы, бірақ оны дұрыс жағдаймен салыстырып түсіндіру қажеттігі көрсетілген.", "Жоғары деңгей")
+      ]
+    },
+    {
+      id: "n5", title: "Таңдау, үн және көзқарас", subtitle: "Кітапты қайтарған кеш · тыныш оқу орны", color: "rose",
+      passages: [
+        {
+          title: "Кешіккен автобус", type: "Көркем мәтін",
+          body: [
+            "Кітапхана есігі жабылуға жақын еді. Данияр сөренің үстінен тауып алған көк дәптерін кезекшіге әкелді. Оның алғашқы бетінде аты-жөн жоқ, тек «Жетінші аялдамадағы әңгіме» деген тақырып бар екен. Автобусы бес минуттан соң жүретінін ойлап, Данияр дәптерді үстелге қойып кете жаздады.",
+            "Сол сәтте ішіндегі бүктелген қағаз жерге түсті. «Егер тауып алсаңыз, әкемнің ескі суретін жоғалтпаңыз», — деп жазылған. Кезекші дәптердің соңғы бетінде кітапхана мүшесінің нөмірі барын көрді. Ол нөмір арқылы иесіне хабарласа алатынын айтты. Данияр терезеден аялдамаға қарады: автобус әлі көрінбейді.",
+            "Данияр қалуға шешім қабылдады. Кезекші қоңырау шалғанда, дәптердің иесі жүгіріп келді. Ол суретті қолына алып, үнсіз жымиып қойды. Кейін Данияр аялдамаға жеткенде автобус кетіп қалған еді. Бірақ жол бойы ол өзін жеңіл сезінді: біреудің естелігі өз орнында қалды."
+          ]
+        },
+        {
+          title: "Қалаға тыныш оқу орны керек пе?", type: "Пікірталастық мақала",
+          body: [
+            "Мектептен кейін оқушыларға сабақ қарауға тыныш орын керек. Қалалық кітапхана кешкі бөлімнің уақытын ұзартуды талқылап жатыр. Жақтаушылардың айтуынша, үйінде тыныш бұрышы жоқ жасөспірімге кітапхана тұрақты орта ұсынады. Олар қоғамдық көлік кешке дейін жүретінін де еске салады.",
+            "Кейбір тұрғындар кешкі уақытты ұзарту үшін қызметкерлер кестесін өзгерту және жарық пен қауіпсіздікті қамтамасыз ету қажет екенін айтады. Бұл қосымша шығын әкелуі мүмкін. Сондықтан бірден барлық филиалды өзгертпей, бір кітапханада үш айлық сынақ өткізу ұсынылды.",
+            "Кітапхана сайтындағы ерікті сауалнамаға 120 адам қатысты: 78 адам кешкі уақытты ұзартуды қолдады, 42 адам қазіргі кестені жеткілікті деп санады. Бұл нәтиже қала тұрғындарының бәрінің пікірін білдірмейді, өйткені сауалнамаға қатысу ерікті болды. Автор алдымен сынақ мерзімін өткізіп, келушілер санын, қауіпсіздік пен шығынды бағалауды ұсынады."
+          ],
+          table: { caption: "Ерікті сауалнама", headers: ["Ұсыныс", "Адам саны"], rows: [["Уақытты ұзарту", "78"], ["Қазіргі кестені сақтау", "42"], ["Барлығы", "120"]] }
+        }
+      ],
+      questions: [
+        question("Кейіпкер уәжі", "Данияр неге дәптерді үстелге қойып кете жаздады?", ["Автобусына үлгеруді ойлады.", "Дәптерді ұнатпады.", "Кітапханаға кіргісі келмеді.", "Кезекшіні күткісі келмеді."], 0, "Алғашқы абзацта оның бес минуттан кейін жүретін автобусын ойлағаны айтылады."),
+        question("Маңызды деталь", "Дәптер иесін табуға көмектескен белгі қайсы?", ["Соңғы беттегі кітапхана мүшесінің нөмірі.", "Көк мұқабаның түсі.", "Даниярдың автобус билеті.", "Кезекшінің аты."], 0, "Кезекші соңғы беттен иесіне хабарласуға болатын мүшелік нөмірін көреді."),
+        question("Кейіпкер әрекетін бағалау", "Даниярдың кітапханада қалуы оның қандай қасиетін көрсетеді?", ["Басқа адамның маңызды затын қайтаруға жауапкершілікпен қарағанын.", "Автобуспен жүруден қорқатынын.", "Кітаптарды жинауды ұнатпайтынын.", "Уақытты есептей алмайтынын."], 0, "Ол автобустан қалу қаупіне қарамастан, дәптер иесін күтуге шешім қабылдайды."),
+        question("Бейнелі сөз", "«Өзін жеңіл сезінді» тіркесі осы мәтінде нені білдіреді?", ["Дұрыс әрекеттен кейінгі ішкі тыныштықты.", "Оның сөмкесі бос болғанын.", "Оның автобуспен жылдам жүргенін.", "Дәптерін тастап кеткенін."], 0, "Бұл жерде «жеңіл» — жүктің салмағы емес, дұрыс әрекеттен туған ішкі тыныштық."),
+        question("Болжау", "Егер иесі келмесе, Даниярдың келесі орынды әрекеті қандай болар еді?", ["Дәптерді кезекшіге қалдырып, иесін анықтауға қажетті мәліметті айту.", "Дәптерді өзімен алып кету.", "Ішіндегі суретті жырту.", "Дәптерді кітапхана сыртына тастау."], 0, "Дәптер иесінің дерегі кітапханада бар; оны қызметкерге тапсыру қауіпсіз әрі қисынды қадам."),
+        question("Оқиға дамуы", "Автобустың кетіп қалуы мәтінде қандай қызмет атқарады?", ["Даниярдың шешімінің нақты құнын көрсетіп, таңдаудың салдарын ашады.", "Кітапхана мекенжайын береді.", "Дәптердің иесін таныстырады.", "Кештің басталғанын хабарлайды."], 0, "Автобустан қалу — кейіпкер өзгенің затын күтуді таңдағанының салдары."),
+        question("Негізгі ой", "Бірінші мәтіндегі негізгі ой қайсы?", ["Кейде өз ыңғайыңнан уақытша бас тартып, өзгенің маңызды нәрсесін сақтауға болады.", "Автобус әрқашан уақытында келеді.", "Ескі дәптерді ешкім іздемейді.", "Кітапхана тек күндіз ашық болуы керек."], 0, "Даниярдың таңдауы өзгенің естелігін сақтауға бағытталған."),
+        question("Сауалнама дерегі", "Сауалнамаға қатысқандардың қаншасы кешкі уақытты ұзартуды қолдады?", ["42", "78", "120", "30"], 1, "Кестеде «Уақытты ұзарту» жолында 78 адам деп берілген."),
+        question("Деректің шектеуі", "Автор неге сауалнама нәтижесі барлық тұрғынның пікірін білдірмейтінін ескертеді?", ["Қатысу ерікті болғандықтан, жауап бергендер бүкіл қала атынан сөйлемейді.", "Сауалнамада ешкім жауап бермеген.", "Барлық адам бірдей жауап берген.", "Кітапханада интернет болмаған."], 0, "Ерікті сауалнамаға қатысқандар бүкіл қала тұрғындарының өкілі екенін дәлелдемейді."),
+        question("Автор ұстанымы", "Мақала авторы қандай шешімді қолдайды?", ["Алдымен бір филиалда сынақ өткізіп, нәтижесін бағалауды.", "Барлық кітапхананы бірден тәулік бойы ашуды.", "Кешкі бөлімді толық жабуды.", "Сауалнаманы есепке алмауды."], 0, "Автор сынақ мерзімі, келушілер саны, қауіпсіздік және шығынды бағалауды ұсынады."),
+        question("Себеп пен салдар", "Кешкі уақытты ұзартуға қарсы тұрғындардың уәжі қандай?", ["Қызметкерлер кестесі, жарық пен қауіпсіздікке қосымша шығын қажет болуы мүмкін.", "Оқушылар кітапханаға мүлде бармайды.", "Қоғамдық көлік тек таңертең жүреді.", "Кітапханадағы орындар тым көп."], 0, "Екінші абзацта кешкі қызметкерлер, жарық және қауіпсіздік шығындары аталады."),
+        question("Мәтін мақсаты", "Екінші мәтіннің мақсаты қандай?", ["Кітапхана кестесін өзгерту туралы пікірлер мен өлшенетін шарттарды талқылау.", "Даниярдың оқиғасын жалғастыру.", "Кітапхана мүшелік нөмірін түсіндіру.", "Қалалық автобустардың бағытын сипаттау."], 0, "Мәтін әр тараптың уәжін келтіріп, сынақ арқылы шешім қабылдауды ұсынады."),
+        question("Дәлелді ойлау", "Ұсынылған сынақ мерзімі не үшін пайдалы?", ["Шешім қабылдамай тұрып, келуші саны мен шығын сияқты нақты дерек жинауға.", "Сауалнамаға қатысқандарды азайтуға.", "Қауіпсіздік талабын алып тастауға.", "Кітапхананың барлық филиалын жабуға."], 0, "Сынақ нақты жағдайдағы артықшылық пен шығынды бағалауға мүмкіндік береді."),
+        question("Екі мәтінді салыстыру", "Екі мәтіндегі басты шешім қабылдау тәсілі қандай?", ["Асықпай, маңызды мәлімет пен ықтимал салдарды ескеріп әрекет ету.", "Алғашқы ойды дәлелсіз қабылдау.", "Бір адамның тілегін бәрінен жоғары қою.", "Салдарын қарастырмай жылдам шешім шығару."], 0, "Данияр дәптердегі белгіні тексеріп, иесін күтеді; мақала авторы да сынақ пен дерек жинауды ұсынады."),
+        question("Қорытынды жасау", "Қай тұжырым екі мәтіннен де туындайды?", ["Жауапты таңдау үшін адамға жанашырлықпен қатар дерек пен жағдайды бағалау қажет.", "Жеке пікірді тексерудің қажеті жоқ.", "Барлық мәселені техника шешеді.", "Әр таңдаудың салдары болмайды."], 0, "Көркем мәтінде жанашыр таңдау, мақалада дерекке сүйенген сақ шешім көрсетілген.", "Жоғары деңгей")
+      ]
+    }
+  ];
+
+  const levels = [
+    "Білу және түсіну", "Қолдану", "Жоғары деңгей", "Қолдану", "Білу және түсіну",
+    "Қолдану", "Жоғары деңгей", "Қолдану", "Білу және түсіну", "Қолдану",
+    "Жоғары деңгей", "Қолдану", "Білу және түсіну", "Қолдану", "Жоғары деңгей"
+  ];
+  tests.forEach((test, testIndex) => test.questions.forEach((item, index) => {
+    // Keep each four-option task balanced so the correct answer is not always in the same position.
+    const answerPosition = (index * 3 + testIndex) % 4;
+    if (answerPosition !== item.correct) {
+      [item.options[answerPosition], item.options[item.correct]] = [item.options[item.correct], item.options[answerPosition]];
+      item.correct = answerPosition;
+    }
+    item.level = levels[index];
+  }));
+
+  root.BBJM_TESTS = tests;
+  if (typeof module !== "undefined" && module.exports) module.exports = tests;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+  <script>
+(() => {
+  "use strict";
+  const main = document.getElementById("app-main");
+  const modal = document.getElementById("modal-backdrop");
+  const modalContent = document.getElementById("modal-content");
+  const toast = document.getElementById("toast");
+  const labels = ["A", "B", "C", "D"];
+  const newId = () => globalThis.crypto?.randomUUID?.() || `id-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  function storageAdapter(name) {
+    const memory = new Map();
+    let nativeStore = null;
+    try { nativeStore = window[name]; } catch {}
+    return {
+      getItem(key) { try { const value = nativeStore?.getItem(key); return value ?? memory.get(key) ?? null; } catch { return memory.get(key) ?? null; } },
+      setItem(key, value) { const text = String(value); memory.set(key, text); try { nativeStore?.setItem(key, text); } catch {} },
+      removeItem(key) { memory.delete(key); try { nativeStore?.removeItem(key); } catch {} }
+    };
+  }
+  const localStorage = storageAdapter("localStorage");
+  const sessionStorage = storageAdapter("sessionStorage");
+  let view = "home";
+  let user = null;
+  let activeQuiz = null;
+  let lastResult = null;
+  let reportData = null;
+  let reportLoading = false;
+  let reportFilter = "";
+  let teacherGateTab = "create";
+  let studentGateTab = "join";
+  let modalRole = "student";
+  let toastTimer = null;
+  let quizTimer = null;
+  let blurTimer = null;
+  let pendingExamId = null;
+
+  const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+  const tests = () => window.BBJM_TESTS || [];
+  const byId = (id) => tests().find((test) => test.id === id);
+  const authToken = () => localStorage.getItem("bbjm-auth-token") || "";
+  const guestAttempts = () => { try { return JSON.parse(localStorage.getItem("bbjm-guest-attempts") || "[]"); } catch { return []; } };
+  const allAttempts = () => user?.role === "student" ? (user.attempts || []) : user?.role === "teacher" ? [] : guestAttempts();
+
+  function staticStore() {
+    try {
+      const value = JSON.parse(localStorage.getItem("bbjm-static-db-v1") || "null");
+      return value && Array.isArray(value.classes) ? value : { classes: [] };
+    } catch { return { classes: [] }; }
+  }
+
+  function staticSave(store) { localStorage.setItem("bbjm-static-db-v1", JSON.stringify(store)); }
+  function staticSessions() {
+    try { return JSON.parse(localStorage.getItem("bbjm-static-sessions-v1") || "{}"); }
+    catch { return {}; }
+  }
+  function staticClass(item) { return { id: item.id, name: item.name, code: item.code, createdAt: item.createdAt }; }
+  function staticKey(prefix) {
+    const chars = "0123456789ABCDEF";
+    let suffix = "";
+    for (let i = 0; i < 8; i += 1) suffix += chars[Math.floor(Math.random() * chars.length)];
+    return `${prefix}-${suffix}`;
+  }
+
+  async function staticRequest(path, options = {}) {
+    const method = options.method || "GET";
+    const body = options.body ? JSON.parse(options.body) : {};
+    const store = staticStore();
+    const token = authToken();
+    const sessions = staticSessions();
+    const session = token ? sessions[token] : null;
+    const getClass = (code) => store.classes.find((item) => item.code === String(code || "").trim().toUpperCase());
+    const getSessionClass = () => store.classes.find((item) => item.id === session?.classId);
+    const newSession = (value) => {
+      const newToken = staticKey("SESSION");
+      sessions[newToken] = value;
+      localStorage.setItem("bbjm-static-sessions-v1", JSON.stringify(sessions));
+      return newToken;
+    };
+
+    if (method === "GET" && path === "/api/status") return { ok: true, title: "ББЖМ Smart", tests: tests().length, questionsPerTest: 15 };
+    if (method === "POST" && path === "/api/classes") {
+      const teacherName = String(body.teacherName || "").trim().replace(/\s+/g, " ").slice(0, 60);
+      const name = String(body.name || "").trim().replace(/\s+/g, " ").slice(0, 48);
+      if (teacherName.length < 2 || name.length < 2) throw new Error("Мұғалімнің аты мен сынып атауын толық жазыңыз.");
+      let code;
+      do { code = `BB-${staticKey("").slice(1)}`; } while (getClass(code));
+      const teacherKey = staticKey("USTAZ");
+      const item = { id: staticKey("CLASS"), name, code, teacherName, teacherKey, createdAt: new Date().toISOString(), students: [] };
+      store.classes.push(item); staticSave(store);
+      return { token: newSession({ role: "teacher", classId: item.id }), teacherKey, class: staticClass(item) };
+    }
+    if (method === "POST" && path === "/api/students/join") {
+      const item = getClass(body.code);
+      const nickname = String(body.nickname || "").trim().replace(/\s+/g, " ").slice(0, 36);
+      if (!item) throw new Error("Сынып коды табылмады. Кодты қайта тексеріңіз.");
+      if (nickname.length < 2) throw new Error("Бүркеншік ат кемінде 2 таңбадан тұрсын.");
+      if (item.students.some((student) => student.nickname.toLocaleLowerCase("kk") === nickname.toLocaleLowerCase("kk"))) throw new Error("Бұл бүркеншік ат сыныпта бар. Басқасын таңдаңыз.");
+      const studentKey = staticKey("OKU");
+      const student = { id: staticKey("STUDENT"), nickname, key: studentKey, createdAt: new Date().toISOString(), attempts: [], integrityEvents: [] };
+      item.students.push(student); staticSave(store);
+      return { token: newSession({ role: "student", classId: item.id, studentId: student.id }), studentKey, class: staticClass(item), student: { id: student.id, nickname } };
+    }
+    if (method === "POST" && path === "/api/login") {
+      const item = getClass(body.code);
+      if (!item) throw new Error("Сынып коды табылмады.");
+      const key = String(body.key || "").trim().toUpperCase();
+      if (body.role === "teacher") {
+        if (key !== item.teacherKey) throw new Error("Мұғалім кілті сәйкес келмеді.");
+        return { token: newSession({ role: "teacher", classId: item.id }), class: staticClass(item), teacherName: item.teacherName };
+      }
+      if (body.role === "student") {
+        const nickname = String(body.nickname || "").trim();
+        const student = item.students.find((person) => person.nickname.toLocaleLowerCase("kk") === nickname.toLocaleLowerCase("kk"));
+        if (!student || key !== student.key) throw new Error("Оқушының аты немесе жеке кілті сәйкес келмеді.");
+        return { token: newSession({ role: "student", classId: item.id, studentId: student.id }), class: staticClass(item), student: { id: student.id, nickname: student.nickname }, attempts: student.attempts };
+      }
+      throw new Error("Кіру түрін таңдаңыз.");
+    }
+    if (method === "GET" && path === "/api/me") {
+      const item = getSessionClass();
+      if (!session || !item) throw new Error("Қайта кіріңіз.");
+      if (session.role === "teacher") return { role: "teacher", class: staticClass(item), teacherName: item.teacherName };
+      const student = item.students.find((person) => person.id === session.studentId);
+      if (!student) throw new Error("Оқушы профилі табылмады.");
+      return { role: "student", class: staticClass(item), student: { id: student.id, nickname: student.nickname }, attempts: student.attempts };
+    }
+    if (method === "POST" && path === "/api/focus-loss") {
+      const item = getSessionClass();
+      const student = item?.students.find((person) => person.id === session?.studentId);
+      if (!student || session?.role !== "student") throw new Error("Үзілісті тіркеу үшін оқушы кілтімен кіріңіз.");
+      if (!byId(body.testId) || !body.sessionId || !body.event?.id) throw new Error("Үзіліс деректері жарамсыз.");
+      student.integrityEvents ||= [];
+      if (!student.integrityEvents.some((event) => event.id === body.event.id)) student.integrityEvents.push({ ...body.event, sessionId: body.sessionId, testId: body.testId });
+      student.integrityEvents = student.integrityEvents.slice(-200); staticSave(store);
+      return { saved: true };
+    }
+    if (method === "POST" && path === "/api/attempts") {
+      const item = getSessionClass();
+      const student = item?.students.find((person) => person.id === session?.studentId);
+      const test = byId(body.testId);
+      if (!student || session?.role !== "student") throw new Error("Нәтижені сақтау үшін оқушы кілтімен кіріңіз.");
+      if (!test || !Array.isArray(body.answers)) throw new Error("Тест деректері жарамсыз.");
+      const correctById = new Map(test.questions.map((question, index) => [`${test.id}-${index + 1}`, question]));
+      const answers = body.answers.slice(0, 15).flatMap((row) => {
+        const question = correctById.get(row.questionId);
+        const selected = row.selected === null ? null : Number(row.selected);
+        return question && (selected === null || Number.isInteger(selected) && selected >= 0 && selected <= 3)
+          ? [{ questionId: row.questionId, selected, correct: question.correct, skill: question.skill }] : [];
+      });
+      const stored = (student.integrityEvents || []).filter((event) => event.sessionId === body.sessionId);
+      const submitted = Array.isArray(body.focusLosses) ? body.focusLosses.filter((event) => event?.id).map((event) => ({ ...event, sessionId: body.sessionId, testId: test.id })) : [];
+      const focusLosses = [...new Map([...stored, ...submitted].map((event) => [event.id, event])).values()].slice(-20);
+      const score = answers.reduce((sum, row) => sum + (row.selected === row.correct ? 1 : 0), 0);
+      const attempt = { id: staticKey("TRY"), testId: test.id, testTitle: test.title, score, total: test.questions.length, percent: Math.round(score / test.questions.length * 100), answers, elapsedSeconds: Math.min(1800, Math.max(0, Number(body.elapsedSeconds) || 0)), focusLossCount: focusLosses.length, focusLosses, submittedAt: new Date().toISOString() };
+      student.attempts.push(attempt);
+      student.integrityEvents = (student.integrityEvents || []).filter((event) => event.sessionId !== body.sessionId);
+      staticSave(store);
+      return { attempt };
+    }
+    if (method === "GET" && path === "/api/teacher/report") {
+      const item = getSessionClass();
+      if (!session || session.role !== "teacher" || !item) throw new Error("Мұғалім кілтімен кіріңіз.");
+      const students = item.students.map((student) => ({ id: student.id, nickname: student.nickname, createdAt: student.createdAt, attempts: student.attempts, openFocusLossCount: student.integrityEvents?.length || 0 }));
+      const attempts = students.flatMap((student) => student.attempts.map((attempt) => ({ ...attempt, nickname: student.nickname, studentId: student.id }))).sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
+      return { class: staticClass(item), teacherName: item.teacherName, students, attempts, average: attempts.length ? Math.round(attempts.reduce((sum, attempt) => sum + attempt.percent, 0) / attempts.length) : null };
+    }
+    throw new Error("Сұралған бағыт табылмады.");
+  }
+
+  async function request(path, options = {}) {
+    if (window.BBJM_STATIC_MODE) return staticRequest(path, options);
+    const response = await fetch(path, {
+      ...options,
+      headers: { "Content-Type": "application/json", ...(authToken() ? { Authorization: `Bearer ${authToken()}` } : {}), ...(options.headers || {}) }
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "Сұрау орындалмады.");
+    return data;
+  }
+
+  function notify(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
+  }
+
+  function accountHTML() {
+    if (!user) return `<button class="button outline small" data-action="choose-login">Кіру</button>`;
+    const title = user.role === "teacher" ? user.teacherName : user.student?.nickname;
+    const role = user.role === "teacher" ? "Мұғалім" : "Оқушы";
+    return `<span class="account-name" title="${esc(title)}">${esc(title)} · ${role}</span><span class="account-avatar">${esc((title || "Б").slice(0, 1).toLocaleUpperCase("kk"))}</span><button class="button ghost small" data-action="logout" aria-label="Жүйеден шығу">Шығу</button>`;
+  }
+
+  function setView(next) {
+    view = next;
+    document.querySelectorAll(".nav-link").forEach((button) => button.classList.toggle("active", button.dataset.view === next));
+    document.getElementById("main-nav")?.classList.remove("open");
+    document.getElementById("menu-toggle")?.setAttribute("aria-expanded", "false");
+    render();
+    main.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function getTestProgress(testId) {
+    return allAttempts().filter((attempt) => attempt.testId === testId);
+  }
+
+  function renderHome() {
+    const attempts = allAttempts();
+    const recent = [...attempts].sort((a, b) => String(b.submittedAt).localeCompare(String(a.submittedAt))).slice(0, 3);
+    const average = attempts.length ? Math.round(attempts.reduce((sum, attempt) => sum + (attempt.percent || 0), 0) / attempts.length) : null;
+    const identity = user?.role === "student"
+      ? `<div class="notice" style="margin-top:18px"><strong>${esc(user.class?.name || "Сынып")}</strong> тобына қосылдыңыз. Сынып коды: <b>${esc(user.class?.code || "")}</b>. Жеке кілтіңізді сақтап қойыңыз.</div>`
+      : user?.role === "teacher"
+        ? `<div class="notice" style="margin-top:18px">Сіз <strong>${esc(user.class?.name || "сынып")}</strong> сыныбының мұғалімісіз. Оқушы нәтижелерін мұғалім кабинетінен көресіз.</div>` : "";
+    return `
+      <div class="page-shell">
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">9-сынып · қазақ тілі</div>
+            <h1>Мәтінді түсін.<br><span>Ойыңды дәлелде.</span></h1>
+            <p>ББЖМ оқу сауаттылығына арналған толық тренажер: екі мәтін, 15 тапсырма және қателеріңді түсіндіретін жеке талдау.</p>
+            <div class="hero-actions">
+              <button class="button primary" data-action="go-practice">Жаттығуды бастау <span aria-hidden="true">↗</span></button>
+              <button class="button outline" data-action="open-student">Сыныпқа қосылу</button>
+            </div>
+            ${identity}
+          </div>
+          <div class="hero-art" aria-label="Кітап ұстаған робот бейнесі" role="img">
+            <div class="orbit"></div><div class="orbit two"></div><span class="spark s1">✦</span><span class="spark s2">✧</span>
+            <div class="mascot"><div class="mascot-shadow"></div><div class="robot-antenna"></div><div class="robot-ear left"></div><div class="robot-ear right"></div><div class="robot-head"><div class="robot-eyes"><span class="robot-eye"></span><span class="robot-eye"></span></div><div class="robot-smile"></div></div><div class="robot-arm left"></div><div class="robot-arm right"></div><div class="robot-body"></div><div class="robot-book"><span class="book-page left"></span><span class="book-page right"></span></div></div>
+          </div>
+        </section>
+
+        <section class="stats-row" aria-label="Тренажер көрсеткіштері">
+          <div class="stat-card"><span class="stat-icon">◎</span><div><strong>5 нұсқа</strong><span>әрқайсысында 2 мәтін</span></div></div>
+          <div class="stat-card"><span class="stat-icon">▤</span><div><strong>75 тапсырма</strong><span>4 жауап нұсқасы</span></div></div>
+          <div class="stat-card"><span class="stat-icon">◷</span><div><strong>30 минут</strong><span>толық сынаққа</span></div></div>
+          <div class="stat-card"><span class="stat-icon">↗</span><div><strong>${average === null ? "—" : `${average}%`}</strong><span>${attempts.length ? `${attempts.length} талпыныс` : "нәтижеңіз осында"}</span></div></div>
+        </section>
+
+        <section class="section-heading"><div><h2>Қалай дайындаламыз?</h2><p>Тек дұрыс жауапты табу емес — мәтіндегі дәлелді көріп, ойды түсіндіру.</p></div><span class="pill purple">ОҚУ САУАТТЫЛЫҒЫ</span></section>
+        <section class="feature-grid">
+          <article class="feature-card"><span class="feature-icon">⌕</span><h3>Мәтіннен дәлел тап</h3><p>Негізгі ойды, нақты ақпаратты және автордың мақсатын анықта.</p></article>
+          <article class="feature-card"><span class="feature-icon">↗</span><h3>Жасырын байланысты байқа</h3><p>Себеп пен салдарды салыстыр. Кейіпкер әрекетін мәтіндегі белгімен негізде.</p></article>
+          <article class="feature-card"><span class="feature-icon">✧</span><h3>Қатеңнен үйрен</h3><p>Нәтиже дағдылар бойынша бөлінеді. Қиын тақырыпқа бірден қайта орал.</p></article>
+        </section>
+
+        <section class="section-heading"><div><h2>Соңғы нәтижелер</h2><p>${attempts.length ? "Өзгерісті талпыныстар бойынша бақыла." : "Алғашқы нұсқадан баста — нәтижең осында сақталады."}</p></div><button class="button soft small" data-action="go-practice">Барлық нұсқаға өту</button></section>
+        ${recent.length ? `<section class="test-grid">${recent.map((attempt) => {
+          const test = byId(attempt.testId);
+          return `<article class="test-card ${test?.color || "violet"}"><span class="test-number">${esc(test?.id?.replace("n", "") || "✓")}</span><h3>${esc(attempt.testTitle || test?.title || "Жаттығу")}</h3><p>${new Date(attempt.submittedAt).toLocaleDateString("kk-KZ", { day: "numeric", month: "long" })}</p><div class="test-meta"><span class="pill">${attempt.score}/${attempt.total} дұрыс</span><span class="pill green">${attempt.percent}%</span></div><button class="button outline small" data-action="repeat-test" data-test="${esc(attempt.testId)}">Қайта орындау</button></article>`;
+        }).join("")}</section>` : `<section class="empty-card"><div class="empty-icon">✦</div><h3>Әзірге нәтиже жоқ</h3><p>Үйрену режимінде жауаптарды бірден талда немесе 30 минуттық толық сынақтан өтіп көр.</p><button class="button primary" data-action="go-practice">Бірінші нұсқаны бастау</button></section>`}
+      </div>`;
+  }
+
+  function renderPractice() {
+    const attempts = allAttempts();
+    const skills = [...new Set(tests().flatMap((test) => test.questions.map((q) => q.skill)))];
+    return `<div class="page-shell">
+      <div class="page-head"><div><div class="eyebrow">ДАЙЫНДЫҚ ЖОСПАРЫ</div><h1 class="page-title">Оқу сауаттылығы тренажері</h1><p class="lead">Бес толық нұсқа. Әр нұсқада екі мәтін және 15 біржауапты тапсырма бар. Нақты сынаққа ұқсатып орында немесе үйрену режимінде бірден кері байланыс ал.</p></div><span class="pill purple">75 тапсырма · қазақша</span></div>
+      <section class="practice-intro"><div><h2>Алдымен өзің таңда</h2><p>Толық сынақта уақыт жүреді, түсіндірме соңында ашылады. Үйрену режимінде әр жауаптан кейін қысқа талдау беріледі.</p></div><div class="practice-bubble">15</div></section>
+      <div class="section-heading" style="margin-top:27px"><div><h2>Толық нұсқалар</h2><p>Әр нұсқа — жеке 30 минуттық сынақ.</p></div></div>
+      <section class="test-grid">${tests().map((test, i) => {
+        const tries = attempts.filter((attempt) => attempt.testId === test.id);
+        const best = tries.length ? Math.max(...tries.map((attempt) => attempt.percent || 0)) : null;
+        return `<article class="test-card ${test.color}"><span class="test-number">0${i + 1}</span><h3>${esc(test.title)}</h3><p>${esc(test.subtitle)}</p><div class="test-meta"><span class="pill">2 мәтін</span><span class="pill">15 сұрақ</span><span class="pill">30 мин</span></div>${best !== null ? `<div class="test-progress"><progress class="progress-native" value="${best}" max="100" aria-label="Ең жақсы нәтиже ${best}%"></progress></div><div class="tiny muted" style="margin:-8px 0 14px">Ең жақсы нәтиже: ${best}% · ${tries.length} рет орындалды</div>` : ""}<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="button primary small" data-action="start-test" data-test="${test.id}" data-mode="exam">Толық сынақ</button><button class="button soft small" data-action="start-test" data-test="${test.id}" data-mode="study">Үйрену режимі</button></div></article>`;
+      }).join("")}</section>
+      ${window.BBJM_STATIC_MODE ? `<div class="notice static-mode-note"><strong>GitHub Pages режимі:</strong> нәтижелер осы браузерде ғана сақталады. Оқушы телефонында жасалған нәтижелер мұғалімнің басқа құрылғысына автоматты жіберілмейді.</div>` : ""}
+      <div class="section-heading"><div><h2>Тексерілетін дағдылар</h2><p>Әр нұсқада мәтінді түсінуден бастап дәлелмен қорытынды жасауға дейінгі тапсырмалар бар.</p></div></div>
+      <div class="skill-tags">${skills.map((skill) => `<span class="skill-tag">${esc(skill)}</span>`).join("")}</div>
+      ${attempts.length ? `<div class="section-heading"><div><h2>Қате кеткен дағдыны қайталау</h2><p>Нәтижелерден әлсіз тұсты таңдап, соған арналған қысқа жинақпен жаттық.</p></div></div>${renderFocusButtons(attempts)}` : ""}
+      <div class="notice" style="margin-top:28px"><strong>Ескерту:</strong> бұл — дайындық тренажері. Ресми тест тапсырмалары жарияланбайды; мұндағы мәтіндер мен сұрақтар өздігінен құрастырылған, формат пен дағдылар ресми ашық материалдарға сүйеніп жасалған. Толық сынақ пен үзіліс есебі үшін алдымен сыныпқа оқушы болып қосыл; үйрену режимін есептік жазбасыз орындауға болады.</div>
+    </div>`;
+  }
+
+  function renderFocusButtons(attempts) {
+    const misses = new Map();
+    attempts.forEach((attempt) => (attempt.answers || []).forEach((answer) => {
+      if (answer.selected !== answer.correct) misses.set(answer.skill, (misses.get(answer.skill) || 0) + 1);
+    }));
+    const top = [...misses].sort((a, b) => b[1] - a[1]).slice(0, 3);
+    if (!top.length) return `<div class="empty-card"><h3>Жақсы нәтиже!</h3><p>Тіркелген сынақтарда қате жауап жоқ. Келесі нұсқаға өтіп, дағдыларыңды бекіт.</p></div>`;
+    return `<div class="recommend-grid">${top.map(([skill, count]) => `<article class="recommend-card"><strong>${esc(skill)}</strong><p>${count} жауапты қайта қарап, осы дағдыны бекіт.</p><button class="button soft small" style="margin-top:12px" data-action="focus-skill" data-skill="${esc(skill)}">Жаттығуды ашу ↗</button></article>`).join("")}</div>`;
+  }
+
+  function startTest(testId, mode = "exam") {
+    const test = byId(testId);
+    if (!test) return notify("Бұл нұсқа табылмады.");
+    if (mode === "exam" && user?.role !== "student") {
+      if (user?.role === "teacher") return notify("Толық сынақ оқушы кабинетінде ғана ашылады.");
+      pendingExamId = testId;
+      showStudentModal("join");
+      return;
+    }
+    activeQuiz = {
+      title: test.title, mode, testId: test.id, sessionId: newId(), startedAt: Date.now(), deadline: mode === "exam" ? Date.now() + 30 * 60 * 1000 : null,
+      items: test.questions.map((q, index) => ({ test, q, id: `${test.id}-${index + 1}`, passageIndex: index < 8 ? 0 : 1 })),
+      answers: Array(test.questions.length).fill(null), index: 0, passageIndex: 0, focus: false,
+      integrity: { switches: 0, locked: false, events: [] }
+    };
+    activeQuiz.passageIndex = activeQuiz.items[0]?.passageIndex || 0;
+    persistQuizSession();
+    setView("quiz");
+    if (mode === "exam") runTimer();
+  }
+
+  function startFocus(skill) {
+    const items = [];
+    tests().forEach((test) => test.questions.forEach((q, index) => {
+      if (q.skill === skill) items.push({ test, q, id: `${test.id}-${index + 1}`, passageIndex: index < 8 ? 0 : 1 });
+    }));
+    if (!items.length) return notify("Бұл дағдыға арналған тапсырма табылмады.");
+    activeQuiz = { title: skill, mode: "study", testId: null, startedAt: Date.now(), deadline: null, items, answers: Array(items.length).fill(null), index: 0, passageIndex: items[0].passageIndex, focus: true };
+    sessionStorage.removeItem("bbjm-active-quiz");
+    setView("quiz");
+  }
+
+  function persistQuizSession() {
+    if (!activeQuiz || activeQuiz.focus) return;
+    sessionStorage.setItem("bbjm-active-quiz", JSON.stringify({ testId: activeQuiz.testId, sessionId: activeQuiz.sessionId, mode: activeQuiz.mode, startedAt: activeQuiz.startedAt, deadline: activeQuiz.deadline, answers: activeQuiz.answers, index: activeQuiz.index, integrity: activeQuiz.integrity }));
+  }
+
+  function recordFocusLoss(reason) {
+    if (!activeQuiz || activeQuiz.mode !== "exam" || activeQuiz.integrity?.locked) return;
+    if (!activeQuiz.integrity) activeQuiz.integrity = { switches: 0, locked: false, events: [] };
+    activeQuiz.integrity.switches += 1;
+    const incident = { id: newId(), at: new Date().toISOString(), reason };
+    activeQuiz.integrity.events.push(incident);
+    activeQuiz.integrity.events = activeQuiz.integrity.events.slice(-20);
+    activeQuiz.integrity.locked = true;
+    persistQuizSession();
+    syncIntegrityCover();
+    if (user?.role === "student" && activeQuiz.testId) {
+      request("/api/focus-loss", { method: "POST", keepalive: true, body: JSON.stringify({ testId: activeQuiz.testId, sessionId: activeQuiz.sessionId, event: incident }) }).catch(() => {});
+    }
+  }
+
+  function syncIntegrityCover() {
+    const cover = document.getElementById("integrity-cover");
+    if (!cover) return;
+    const exam = activeQuiz?.mode === "exam";
+    const locked = Boolean(exam && activeQuiz.integrity?.locked);
+    document.body.classList.toggle("secure-exam", exam);
+    document.body.classList.toggle("integrity-locked", locked);
+    cover.hidden = !locked;
+  }
+
+  function resumeAfterFocusLoss() {
+    if (!activeQuiz || activeQuiz.mode !== "exam" || document.visibilityState === "hidden") return;
+    activeQuiz.integrity ||= { switches: 0, locked: false, events: [] };
+    activeQuiz.integrity.locked = false;
+    persistQuizSession();
+    syncIntegrityCover();
+    notify("Сынақ жалғасып жатыр. Үзіліс мұғалім есебіне сақталды.");
+  }
+
+  function restoreQuiz() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("bbjm-active-quiz") || "null");
+      const test = saved && byId(saved.testId);
+      if (!test || !Array.isArray(saved.answers) || saved.answers.length !== test.questions.length) return null;
+      const expired = saved.mode === "exam" && saved.deadline <= Date.now();
+      return { title: test.title, mode: saved.mode, testId: test.id, sessionId: saved.sessionId || newId(), startedAt: saved.startedAt, deadline: saved.deadline, items: test.questions.map((q, index) => ({ test, q, id: `${test.id}-${index + 1}`, passageIndex: index < 8 ? 0 : 1 })), answers: saved.answers, index: Math.max(0, Math.min(saved.index || 0, 14)), passageIndex: (saved.index || 0) < 8 ? 0 : 1, focus: false, integrity: saved.integrity || { switches: 0, locked: false, events: [] }, expired };
+    } catch { return null; }
+  }
+
+  function runTimer() {
+    clearInterval(quizTimer);
+    quizTimer = setInterval(() => {
+      if (!activeQuiz || activeQuiz.mode !== "exam") return clearInterval(quizTimer);
+      const left = activeQuiz.deadline - Date.now();
+      const timer = document.querySelector(".timer");
+      if (timer) {
+        timer.textContent = `◷  ${formatTime(left)}`;
+        timer.classList.toggle("warning", left < 5 * 60 * 1000);
+      }
+      if (left <= 0) {
+        clearInterval(quizTimer);
+        finishQuiz(true);
+      }
+    }, 1000);
+  }
+
+  function formatTime(milliseconds) {
+    const total = Math.max(0, Math.ceil(milliseconds / 1000));
+    return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+  }
+
+  function renderPassagePane() {
+    const item = activeQuiz.items[activeQuiz.index];
+    const test = item.test;
+    const selected = Math.min(activeQuiz.passageIndex, test.passages.length - 1);
+    return `<div class="side-card reading-pane"><div class="reading-tabs">${test.passages.map((passage, index) => `<button class="reading-tab ${index === selected ? "active" : ""}" data-action="select-passage" data-index="${index}">Мәтін ${index + 1}</button>`).join("")}</div><span class="text-type">${esc(test.passages[selected].type)}</span><h4>${esc(test.passages[selected].title)}</h4>${test.passages[selected].body.map((paragraph) => `<p>${esc(paragraph)}</p>`).join("")}${test.passages[selected].table ? renderDataTable(test.passages[selected].table) : ""}</div>`;
+  }
+
+  function renderDataTable(table) {
+    return `<div class="data-table-card"><strong>${esc(table.caption)}</strong><table class="mini-table"><thead><tr>${table.headers.map((cell) => `<th>${esc(cell)}</th>`).join("")}</tr></thead><tbody>${table.rows.map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+
+  function renderQuiz() {
+    if (!activeQuiz) return `<div class="page-shell"><div class="empty-card"><h3>Белсенді сынақ жоқ</h3><p>Нұсқалардың бірін таңдаңыз.</p><button class="button primary" data-action="go-practice">Тренажерге өту</button></div></div>`;
+    const item = activeQuiz.items[activeQuiz.index];
+    const q = item.q;
+    const selected = activeQuiz.answers[activeQuiz.index];
+    const isStudy = activeQuiz.mode === "study";
+    const progress = Math.round((activeQuiz.answers.filter((answer) => answer !== null).length / activeQuiz.items.length) * 100);
+    const feedback = isStudy && selected !== null ? `<div class="feedback ${selected === q.correct ? "good" : "bad"}"><strong>${selected === q.correct ? "Дұрыс!" : "Қайта ойлан."}</strong>${esc(q.explanation)}</div>` : "";
+    const answerMarkup = q.options.map((option, index) => {
+      const state = isStudy && selected !== null ? (index === q.correct ? "correct" : selected === index ? "incorrect" : "") : selected === index ? "selected" : "";
+      return `<button class="answer-option ${state}" data-action="answer" data-index="${index}" ${isStudy && selected !== null ? "" : ""}><span class="answer-letter">${labels[index]}</span><span>${esc(option)}</span></button>`;
+    }).join("");
+    return `<div class="page-shell">
+      <div class="page-head"><div><button class="back-link" data-action="exit-quiz">← Нұсқаларға қайту</button><h1 class="page-title" style="font-size:27px;margin-top:8px">${esc(activeQuiz.title)}</h1><p class="lead">${activeQuiz.focus ? "Дағдыны бекіту · жауаптан кейін түсіндірме беріледі" : isStudy ? "Үйрену режимі · жауапты бірден талда" : "Толық сынақ · нәтижені соңында көресің"}</p></div><span class="pill ${isStudy ? "green" : "purple"}">${isStudy ? "ҮЙРЕНУ" : "СЫНАҚ"}</span></div>
+      <div class="quiz-layout"><section class="quiz-main">
+        <div class="quiz-top"><span class="pill">${esc(q.skill)} · ${esc(q.level)}</span>${isStudy ? `<span class="pill green">Түсіндірме қосулы</span>` : `<span class="timer">◷  ${formatTime(activeQuiz.deadline - Date.now())}</span>`}</div>
+        <div class="quiz-track"><span style="width:${progress}%"></span></div>
+        <div class="question-head"><span>${String(activeQuiz.index + 1).padStart(2, "0")} / ${activeQuiz.items.length}</span><span>·</span><span>Бір дұрыс жауапты таңда</span></div>
+        <h2 class="question-text">${esc(q.prompt)}</h2>
+        <div class="answer-list">${answerMarkup}</div>
+        ${feedback}
+        <div class="quiz-bottom"><button class="button outline small" data-action="previous" ${activeQuiz.index === 0 ? "disabled" : ""}>← Алдыңғы</button><div class="question-dots">${activeQuiz.items.map((_, index) => `<button class="question-dot ${index === activeQuiz.index ? "current" : activeQuiz.answers[index] !== null ? "done" : ""}" data-action="jump" data-index="${index}" aria-label="${index + 1}-сұрақ">${index + 1}</button>`).join("")}</div>${activeQuiz.index === activeQuiz.items.length - 1 ? `<button class="button primary small" data-action="finish">Нәтижені көру</button>` : `<button class="button primary small" data-action="next">Келесі →</button>`}</div>
+      </section><aside class="quiz-side">${renderPassagePane()}<div class="side-card"><h3>Оқу тәсілі</h3><p>Жауапты белгілеу үшін мәтіндегі нақты тірек сөзді немесе сөйлемді тауып көр. Соңғы сұрақ мәтіндерді салыстыруды сұрауы мүмкін.</p></div><div class="side-card"><h3>Прогресс</h3><p><strong>${activeQuiz.answers.filter((a) => a !== null).length}</strong> / ${activeQuiz.items.length} жауап берілді${!isStudy ? " · жауаптарды соңына дейін өзгерте аласың" : ""}</p></div></aside></div>
+      ${!isStudy ? `<div class="integrity-notice"><strong>Сынақ қорғанысы қосулы.</strong> Басқа қолданбаға немесе бетке ауыссаңыз, тапсырма қара экранмен жабылып, үзіліс мұғалім есебіне белгіленеді. Уақыт жүре береді.</div>` : ""}
+    </div>`;
+  }
+
+  function renderResult() {
+    if (!lastResult) return `<div class="page-shell"><div class="empty-card"><h3>Нәтиже табылмады</h3><button class="button primary" data-action="go-practice">Тренажерге өту</button></div></div>`;
+    const { title, rows, score, total, percent } = lastResult;
+    const misses = rows.filter((row) => row.selected !== row.correct);
+    const skills = [...new Set(rows.map((row) => row.skill))].map((skill) => {
+      const all = rows.filter((row) => row.skill === skill);
+      const correct = all.filter((row) => row.selected === row.correct).length;
+      return { skill, correct, total: all.length, percent: Math.round(correct / all.length * 100) };
+    }).sort((a, b) => a.percent - b.percent);
+    const msg = percent >= 80 ? "Өте жақсы!" : percent >= 60 ? "Жақсы қарқын!" : "Қайта жаттығуға мүмкіндік бар.";
+    return `<div class="page-shell"><div class="page-head"><div><div class="eyebrow">НӘТИЖЕ ЖӘНЕ ТАЛДАУ</div><h1 class="page-title">${esc(title)}</h1><p class="lead">Әр қате бойынша түсіндірмені қарап, қай дағдыны бекіту керегін таңда.</p></div><button class="button outline small" data-action="go-practice">Басқа нұсқаны таңдау</button></div>
+      <section class="result-hero"><div class="score-ring" style="--score:${percent}%"><strong>${percent}%</strong></div><div><h2>${msg}</h2><p>${misses.length ? `${misses.length} тапсырманы қайта қарасаң, келесі нәтижең өседі.` : "Барлық сұрақ дұрыс. Келесі нұсқамен біліміңді тексер."}</p></div><div class="result-score-text"><strong>${score}/${total}</strong><span>дұрыс жауап</span></div></section>
+      <div class="section-heading"><div><h2>Дағдылар бойынша нәтиже</h2><p>Төменірек нәтиже шыққан дағдыға қайта орал.</p></div></div>
+      <section class="side-card skill-list">${skills.map((item) => `<div><div class="skill-row"><strong>${esc(item.skill)}</strong><span>${item.correct}/${item.total} · ${item.percent}%</span></div><div class="skill-bar"><span data-width="${item.percent}"></span></div></div>`).join("")}</section>
+      ${misses.length ? `<div class="section-heading"><div><h2>Қате және жауапсыз сұрақтар</h2><p>Түсіндірме мәтіндегі дәлелге сүйенеді.</p></div></div><section class="review-list">${misses.map((row) => `<article class="review-item"><span class="pill">${esc(row.skill)}</span><h4>${esc(row.prompt)}</h4><p><b>Сенің жауабың:</b> ${row.selected === null ? "жауап берілмеді" : `${labels[row.selected]}. ${esc(row.options[row.selected])}`}</p><p><b>Дұрыс жауап:</b> ${labels[row.correct]}. ${esc(row.options[row.correct])}</p><p>${esc(row.explanation)}</p></article>`).join("")}</section><div class="section-heading"><div><h2>Smart көмекші ұсынады</h2><p>Қате дағдылар бір топқа жинақталды.</p></div></div><section class="recommend-grid">${skills.filter((skill) => skill.percent < 100).slice(0, 3).map((item) => `<article class="recommend-card"><strong>${esc(item.skill)}</strong><p>Осы дағды бойынша ${item.total - item.correct} қатеңді қайталап, жаңа мысалдармен бекіт.</p><button class="button soft small" style="margin-top:12px" data-action="focus-skill" data-skill="${esc(item.skill)}">Тақырыпты бекіту ↗</button></article>`).join("")}</section>` : `<div class="section-heading"><div><h2>Барлығы дұрыс орындалды</h2><p>Келесі нұсқада басқа мәтін түрлері мен дағдыларды байқап көр.</p></div></div>`}
+      <div class="hero-actions" style="margin-top:30px"><button class="button primary" data-action="repeat-test" data-test="${esc(lastResult.testId || "n1")}">Қайта орындау</button><button class="button outline" data-action="go-home">Басты бетке</button></div>
+    </div>`;
+  }
+
+  function teacherGate() {
+    const create = teacherGateTab === "create";
+    return `<div class="page-shell"><div class="page-head"><div><div class="eyebrow">МҰҒАЛІМГЕ АРНАЛҒАН КАБИНЕТ</div><h1 class="page-title">Сыныпты бір кодпен басқар</h1><p class="lead">Сыныпқа қосылу коды оқушыларға беріледі. Мұғалімнің жеке кілті тек осы кабинетке кіруге арналған.</p></div></div>
+      <section class="teacher-gate"><div class="teacher-gate-side"><div><span class="pill" style="color:#fff;background:rgba(255,255,255,.14)">МҰҒАЛІМ КАБИНЕТІ</span><h2>Сыныптың ілгерілеуі бір жерде.</h2><p>Әр талпыныс, орташа нәтиже және қате кеткен оқу дағдысы автоматты түрде жиналады.</p></div><div class="gate-illustration">◫</div></div><div class="teacher-gate-form"><div class="form-tabs"><button class="form-tab ${create ? "active" : ""}" data-action="teacher-tab" data-tab="create">Жаңа сынып</button><button class="form-tab ${!create ? "active" : ""}" data-action="teacher-tab" data-tab="login">Кіру</button></div>${create ? `<h2>Сынып ашу</h2><p>Сынып пен мұғалім атын енгізіңіз. Жеке кілт бір рет көрсетіледі — оны сақтап қойыңыз.</p><form data-form="teacher-create"><div class="field-wrap"><label for="teacher-name">Мұғалімнің аты</label><input class="field" id="teacher-name" name="teacherName" autocomplete="name" placeholder="Мысалы, Айгүл мұғалім" required minlength="2" maxlength="60"></div><div class="field-wrap"><label for="class-name">Сынып атауы</label><input class="field" id="class-name" name="name" placeholder="9 «А» сыныбы" required minlength="2" maxlength="48"></div><div class="form-error" id="teacher-error"></div><button class="button primary full" type="submit">Сынып ашу және кілт алу</button></form>` : `<h2>Мұғалім болып кіру</h2><p>Сынып коды мен өзіңіздің жеке кілтіңізді енгізіңіз. Оқушы коды бұл жерде жарамайды.</p><form data-form="teacher-login"><div class="field-wrap"><label for="teacher-code">Сынып коды</label><input class="field" id="teacher-code" name="code" placeholder="BB-XXXXXX" required autocomplete="off"></div><div class="field-wrap"><label for="teacher-key">Мұғалімнің жеке кілті</label><input class="field" id="teacher-key" name="key" placeholder="USTAZ-XXXXXXXX" required autocomplete="off"></div><div class="form-error" id="teacher-error"></div><button class="button primary full" type="submit">Кабинетке кіру</button></form>`}</div></section>
+      <div class="info-list"><div class="info-row"><span class="info-check">✓</span><span>Мұғалімнің кілті мен сыныпқа қосылу коды бөлек жасалады.</span></div><div class="info-row"><span class="info-check">✓</span><span>Оқушылар өз бүркеншік атымен тіркеліп, жеке оқу кілтін алады.</span></div><div class="info-row"><span class="info-check">✓</span><span>Есепті сүзуге, CSV ретінде жүктеуге немесе браузерден PDF етіп сақтауға болады.</span></div></div>
+    </div>`;
+  }
+
+  function renderTeacherReport() {
+    if (reportLoading && !reportData) return `<div class="page-shell"><div class="loading">Есеп жүктеліп жатыр…</div></div>`;
+    if (!reportData) return `<div class="page-shell"><div class="empty-card"><h3>Есеп жүктелмеді</h3><p>Кабинетке қайта кіріп көріңіз.</p><button class="button primary" data-action="refresh-report">Қайта жүктеу</button></div></div>`;
+    const { class: classroom, students, attempts, average, teacherName } = reportData;
+    const filtered = students.filter((student) => student.nickname.toLocaleLowerCase("kk").includes(reportFilter.toLocaleLowerCase("kk")));
+    const skillTotals = new Map();
+    attempts.forEach((attempt) => (attempt.answers || []).forEach((answer) => {
+      if (!skillTotals.has(answer.skill)) skillTotals.set(answer.skill, { correct: 0, total: 0 });
+      const row = skillTotals.get(answer.skill); row.total += 1; if (answer.selected === answer.correct) row.correct += 1;
+    }));
+    const skillRows = [...skillTotals].sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total).slice(0, 5);
+    return `<div class="page-shell"><section class="teacher-hero"><div><div class="eyebrow" style="color:#d4cef9">МҰҒАЛІМ КАБИНЕТІ</div><h1>Қош келдіңіз, ${esc(teacherName)}!</h1><p>${esc(classroom.name)} · дайындық барысы.</p></div><div class="class-code-box"><small>Оқушыларға берілетін сынып коды</small><strong>${esc(classroom.code)}</strong></div></section>
+      <section class="teacher-stats"><article class="teacher-stat"><span>Оқушы саны</span><strong>${students.length}</strong></article><article class="teacher-stat"><span>Тапсырылған тест</span><strong>${attempts.length}</strong></article><article class="teacher-stat"><span>Сыныптың орташа нәтижесі</span><strong>${average === null ? "—" : `${average}%`}</strong></article><article class="teacher-stat"><span>Белгіленген үзіліс</span><strong>${attempts.reduce((sum, attempt) => sum + (attempt.focusLossCount || 0), 0) + students.reduce((sum, student) => sum + (student.openFocusLossCount || 0), 0)}</strong></article></section>
+      <section class="report-panel"><div class="report-toolbar"><div><h3>Оқушылар және талпыныстар тарихы</h3><span class="tiny muted">${students.length ? "Нәтиже әр нұсқа бойынша сақталады" : "Кодты сыныппен бөліскен соң нәтижелер осында шығады"}</span></div><div class="report-actions"><input class="search-input" id="report-search" type="search" value="${esc(reportFilter)}" placeholder="Оқушыны іздеу…" aria-label="Оқушыны атымен сүзу"><button class="button outline small" data-action="export-csv">CSV жүктеу</button><button class="button soft small" data-action="print-report">PDF сақтау</button></div></div><div class="table-wrap"><table class="report-table"><thead><tr><th>Оқушы</th><th>Талпыныс</th><th>Орташа</th><th>Соңғы нұсқа</th><th>Соңғы нәтиже</th><th>Үзіліс белгісі</th></tr></thead><tbody>${filtered.length ? filtered.map((student) => {
+        const tries = student.attempts || [];
+        const avg = tries.length ? Math.round(tries.reduce((sum, attempt) => sum + attempt.percent, 0) / tries.length) : null;
+        const latest = [...tries].sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))[0];
+        const pendingLosses = student.openFocusLossCount || 0;
+        const focusSummary = `${latest?.focusLossCount || 0} рет${pendingLosses ? ` · аяқталмаған сынақта тағы ${pendingLosses}` : ""}`;
+        return `<tr><td><strong>${esc(student.nickname)}</strong></td><td>${tries.length}</td><td>${avg === null ? "—" : `${avg}%`}</td><td>${esc(latest?.testTitle || "Әлі тапсырмады")}</td><td>${latest ? `<span class="score-chip">${latest.score}/${latest.total} · ${latest.percent}%</span>` : "—"}</td><td>${(latest?.focusLossCount || pendingLosses) ? `<span class="integrity-chip">${focusSummary}</span>` : `<span class="muted">Жоқ</span>`}</td></tr>`;
+      }).join("") : `<tr><td colspan="6" class="table-empty">Сүзгіге сәйкес оқушы табылмады.</td></tr>`}</tbody></table></div></section>
+      <div class="section-heading"><div><h2>Дағды картасы</h2><p>Сынып жауаптарының қай бағытта жиі қиналғанын көрсетеді.</p></div></div>
+      ${skillRows.length ? `<section class="side-card skill-list">${skillRows.map(([skill, row]) => { const percent = Math.round(row.correct / row.total * 100); return `<div><div class="skill-row"><strong>${esc(skill)}</strong><span>${row.correct}/${row.total} · ${percent}%</span></div><div class="skill-bar"><span data-width="${percent}"></span></div></div>`; }).join("")}</section>` : `<div class="empty-card"><div class="empty-icon">⌁</div><h3>Дағды картасы әлі бос</h3><p>Оқушылар сынақты аяқтаған кезде әр сұрақ дағды бойынша есепке алынады.</p></div>`}
+      ${attempts.length ? `<div class="section-heading"><div><h2>Соңғы талпыныстар</h2><p>Жаңа нәтиже алдымен көрсетіледі.</p></div></div><section class="report-panel table-wrap"><table class="report-table"><thead><tr><th>Оқушы</th><th>Нұсқа</th><th>Нәтиже</th><th>Уақыт</th><th>Үзіліс белгісі</th><th>Күні</th></tr></thead><tbody>${attempts.slice(0, 20).map((attempt) => `<tr><td>${esc(attempt.nickname)}</td><td>${esc(attempt.testTitle)}</td><td><span class="score-chip">${attempt.score}/${attempt.total} · ${attempt.percent}%</span></td><td>${Math.floor(attempt.elapsedSeconds / 60)} мин</td><td>${attempt.focusLossCount ? `<span class="integrity-chip">${attempt.focusLossCount} рет</span>` : "Жоқ"}</td><td>${new Date(attempt.submittedAt).toLocaleDateString("kk-KZ")}</td></tr>`).join("")}</tbody></table></section>` : ""}
+      <p class="privacy-note">Үзіліс белгісі браузердің бет көрінуі/фокусы өзгергенін көрсетеді және автоматты дәлел болып саналмайды: хабарлама, қоңырау не браузер әрекеті де белгі түсіруі мүмкін. Оқушы басқа құрылғыны пайдаланса немесе Gemini фокусты өзгертпей ашылса, сайт оны анықтай алмайды. ${window.BBJM_STATIC_MODE ? "GitHub Pages нұсқасында есеп осы браузердегі localStorage ішінде сақталады; басқа құрылғылармен синхрондалмайды." : "Бұл — жергілікті демо-сайт; деректер осы компьютердегі data/bbjm-data.json файлына сақталады."}</p>
+    </div>`;
+  }
+
+  function renderTeacher() {
+    if (user?.role !== "teacher") return teacherGate();
+    return renderTeacherReport();
+  }
+
+  function render() {
+    document.getElementById("account-area").innerHTML = accountHTML();
+    if (view === "home") main.innerHTML = renderHome();
+    else if (view === "practice") main.innerHTML = renderPractice();
+    else if (view === "quiz") main.innerHTML = renderQuiz();
+    else if (view === "result") main.innerHTML = renderResult();
+    else if (view === "teacher") main.innerHTML = renderTeacher();
+    document.querySelectorAll("[data-width]").forEach((bar) => { bar.setAttribute("aria-valuenow", bar.dataset.width); bar.setAttribute("role", "progressbar"); bar.setAttribute("aria-valuemin", "0"); bar.setAttribute("aria-valuemax", "100"); bar.style.width = `${bar.dataset.width}%`; });
+    if (view === "teacher" && user?.role === "teacher" && !reportData && !reportLoading) loadReport();
+    if (view === "quiz" && activeQuiz?.mode === "exam") runTimer();
+    syncIntegrityCover();
+  }
+
+  async function loadReport() {
+    reportLoading = true;
+    render();
+    try { reportData = await request("/api/teacher/report"); }
+    catch (error) { reportData = null; notify(error.message); }
+    reportLoading = false;
+    if (view === "teacher") render();
+  }
+
+  function openModal(html) {
+    modalContent.innerHTML = html;
+    modal.classList.remove("hidden");
+    modal.querySelector("input,button")?.focus();
+  }
+
+  function closeModal() { modal.classList.add("hidden"); modalContent.innerHTML = ""; }
+
+  function showChooser() {
+    openModal(`<h2 id="modal-title">Қай кабинетке кіресіз?</h2><p>Мұғалім мен оқушының кілттері бөлек. Тек өз рөліңізді таңдаңыз.</p><div class="info-list"><button class="button primary full" data-action="choose-role" data-role="teacher">Мұғалім кабинеті</button><button class="button outline full" data-action="choose-role" data-role="student">Оқушы кабинеті</button></div>`);
+  }
+
+  function showStudentModal(tab = "join") {
+    studentGateTab = tab;
+    const join = tab === "join";
+    openModal(`<h2 id="modal-title">${join ? "Сыныпқа қосылу" : "Оқушы болып кіру"}</h2><p>${join ? "Мұғалім берген сынып кодын және өз бүркеншік атыңызды енгізіңіз." : "Сынып коды, бүркеншік ат және жеке оқу кілті қажет."}</p><div class="form-tabs"><button class="form-tab ${join ? "active" : ""}" data-action="student-tab" data-tab="join">Жаңа қосылу</button><button class="form-tab ${!join ? "active" : ""}" data-action="student-tab" data-tab="login">Кіру</button></div>${join ? `<form data-form="student-join"><div class="field-wrap"><label for="student-code">Сынып коды</label><input class="field" id="student-code" name="code" placeholder="BB-XXXXXX" required autocomplete="off"></div><div class="field-wrap"><label for="student-nickname">Бүркеншік ат</label><input class="field" id="student-nickname" name="nickname" placeholder="Мысалы, Айдана9А" minlength="2" maxlength="36" required></div><div class="form-error" id="student-error"></div><button class="button primary full" type="submit">Сыныпқа қосылу</button></form>` : `<form data-form="student-login"><div class="field-wrap"><label for="student-login-code">Сынып коды</label><input class="field" id="student-login-code" name="code" placeholder="BB-XXXXXX" required autocomplete="off"></div><div class="field-wrap"><label for="student-login-name">Бүркеншік ат</label><input class="field" id="student-login-name" name="nickname" required maxlength="36"></div><div class="field-wrap"><label for="student-key">Жеке оқу кілті</label><input class="field" id="student-key" name="key" placeholder="OKU-XXXXXXXX" required autocomplete="off"></div><div class="form-error" id="student-error"></div><button class="button primary full" type="submit">Оқушы болып кіру</button></form>`}`);
+  }
+
+  function showKeyModal({ title, detail, keyLabel, key, code, role }) {
+    openModal(`<h2 id="modal-title">${esc(title)}</h2><p>${esc(detail)}</p><div class="key-reveal"><small>${esc(keyLabel)}</small><strong>${esc(key)}</strong></div><div class="key-reveal"><small>Сынып коды</small><strong>${esc(code)}</strong></div><p class="key-warning">Бұл жеке кілт бір рет қана көрсетіледі. Оны қағазға жазып немесе қауіпсіз жерде сақтаңыз. Мұғалім кілтін оқушыларға бермеңіз.</p><button class="button primary full" data-action="continue-after-key" data-role="${esc(role)}">Түсіндім, жалғастыру</button>`);
+  }
+
+  function setIdentity(data, role) {
+    localStorage.setItem("bbjm-auth-token", data.token);
+    user = role === "teacher"
+      ? { role, class: data.class, teacherName: data.teacherName || data.class?.name }
+      : { role, class: data.class, student: data.student, attempts: data.attempts || [] };
+    reportData = null;
+  }
+
+  async function handleForm(form) {
+    const data = Object.fromEntries(new FormData(form).entries());
+    const errorBox = form.querySelector(".form-error");
+    const submit = form.querySelector("button[type=submit]");
+    submit.disabled = true;
+    if (errorBox) errorBox.textContent = "";
+    try {
+      if (form.dataset.form === "teacher-create") {
+        const result = await request("/api/classes", { method: "POST", body: JSON.stringify(data) });
+        setIdentity({ ...result, teacherName: data.teacherName }, "teacher");
+        showKeyModal({ title: "Сынып дайын!", detail: "Оқушыларға сынып кодын беріңіз. Мұғалім кілтін тек өзіңіз сақтаңыз.", keyLabel: "МҰҒАЛІМНІҢ ЖЕКЕ КІЛТІ", key: result.teacherKey, code: result.class.code, role: "teacher" });
+      } else if (form.dataset.form === "teacher-login") {
+        const result = await request("/api/login", { method: "POST", body: JSON.stringify({ role: "teacher", ...data }) });
+        setIdentity(result, "teacher"); closeModal(); setView("teacher");
+      } else if (form.dataset.form === "student-join") {
+        const result = await request("/api/students/join", { method: "POST", body: JSON.stringify(data) });
+        setIdentity(result, "student");
+        showKeyModal({ title: "Сыныпқа қосылдыңыз!", detail: "Бүркеншік атыңыз бен жеке оқу кілтіңізді кейін қайта кіру үшін сақтаңыз.", keyLabel: "ОҚУШЫНЫҢ ЖЕКЕ КІЛТІ", key: result.studentKey, code: result.class.code, role: "student" });
+      } else if (form.dataset.form === "student-login") {
+        const result = await request("/api/login", { method: "POST", body: JSON.stringify({ role: "student", ...data }) });
+        setIdentity(result, "student");
+        const pending = pendingExamId; pendingExamId = null;
+        closeModal();
+        if (pending) { setView("practice"); startTest(pending, "exam"); } else setView("home");
+      }
+    } catch (error) {
+      if (errorBox) errorBox.textContent = error.message;
+      else notify(error.message);
+      if (submit) submit.disabled = false;
+    }
+  }
+
+  async function finishQuiz(auto = false) {
+    if (!activeQuiz) return;
+    clearInterval(quizTimer);
+    const rows = activeQuiz.items.map((item, index) => ({
+      questionId: item.id, prompt: item.q.prompt, options: item.q.options, correct: item.q.correct,
+      selected: activeQuiz.answers[index], explanation: item.q.explanation, skill: item.q.skill
+    }));
+    const score = rows.filter((row) => row.selected === row.correct).length;
+    const total = rows.length;
+    const percent = Math.round(score / total * 100);
+    const elapsedSeconds = activeQuiz.mode === "exam" ? Math.max(0, Math.min(1800, 1800 - Math.ceil(Math.max(0, activeQuiz.deadline - Date.now()) / 1000))) : Math.floor((Date.now() - activeQuiz.startedAt) / 1000);
+    lastResult = { title: activeQuiz.title, testId: activeQuiz.testId, rows, score, total, percent, elapsedSeconds };
+    if (activeQuiz.testId) {
+      const answers = rows.map((row) => ({ questionId: row.questionId, selected: row.selected }));
+      const focusLossCount = activeQuiz.integrity?.switches || 0;
+      const localAttempt = { testId: activeQuiz.testId, testTitle: activeQuiz.title, score, total, percent, answers: rows, elapsedSeconds, focusLossCount, focusLosses: activeQuiz.integrity?.events || [], submittedAt: new Date().toISOString() };
+      if (user?.role === "student") {
+        try {
+          const saved = await request("/api/attempts", { method: "POST", body: JSON.stringify({ testId: activeQuiz.testId, sessionId: activeQuiz.sessionId, answers, elapsedSeconds, focusLossCount, focusLosses: activeQuiz.integrity?.events || [] }) });
+          user.attempts = [saved.attempt, ...(user.attempts || [])];
+          reportData = null;
+        } catch (error) { notify(`Нәтиже осы құрылғыда сақталды. ${error.message}`); saveGuestAttempt(localAttempt); }
+      } else saveGuestAttempt(localAttempt);
+    }
+    activeQuiz = null;
+    sessionStorage.removeItem("bbjm-active-quiz");
+    lastResult.wasAutoFinished = auto;
+    syncIntegrityCover();
+    setView("result");
+  }
+
+  function saveGuestAttempt(attempt) {
+    const current = guestAttempts();
+    current.unshift(attempt);
+    localStorage.setItem("bbjm-guest-attempts", JSON.stringify(current.slice(0, 50)));
+  }
+
+  function exportCsv() {
+    if (!reportData) return;
+    const rows = [["Оқушы", "Нұсқа", "Дұрыс жауап", "Барлығы", "Пайыз", "Уақыт (секунд)", "Беттен кету белгісі", "Күні"]];
+    reportData.attempts.forEach((attempt) => rows.push([attempt.nickname, attempt.testTitle, attempt.score, attempt.total, attempt.percent, attempt.elapsedSeconds, attempt.focusLossCount || 0, attempt.submittedAt]));
+    const csv = "\uFEFF" + rows.map((row) => row.map((value) => `"${String(value ?? "").replace(/"/g, '""')}"`).join(";")).join("\r\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a"); link.href = url; link.download = `${reportData.class.code}-nәтиже.csv`; link.click(); URL.revokeObjectURL(url);
+  }
+
+  document.addEventListener("click", (event) => {
+    const target = event.target.closest("[data-action], .nav-link");
+    if (!target) return;
+    if (target.classList.contains("nav-link")) {
+      const next = target.dataset.view;
+      if (next === "teacher" && user?.role !== "teacher") { setView("teacher"); return; }
+      if (next === "teacher") { reportData = null; reportLoading = false; }
+      setView(next); return;
+    }
+    const action = target.dataset.action;
+    if (action === "go-practice") setView("practice");
+    else if (action === "go-home") setView("home");
+    else if (action === "choose-login") showChooser();
+    else if (action === "choose-role") { if (target.dataset.role === "teacher") { closeModal(); teacherGateTab = "login"; setView("teacher"); } else showStudentModal("login"); }
+    else if (action === "open-student") showStudentModal("join");
+    else if (action === "student-tab") showStudentModal(target.dataset.tab);
+    else if (action === "teacher-tab") { teacherGateTab = target.dataset.tab; render(); }
+    else if (action === "continue-after-key") {
+      const role = target.dataset.role;
+      const pending = role === "student" ? pendingExamId : null;
+      pendingExamId = null;
+      closeModal();
+      if (pending) { setView("practice"); startTest(pending, "exam"); }
+      else setView(role === "teacher" ? "teacher" : "home");
+    }
+    else if (action === "logout") { localStorage.removeItem("bbjm-auth-token"); user = null; reportData = null; setView("home"); notify("Жүйеден шықтыңыз."); }
+    else if (action === "start-test" || action === "repeat-test") startTest(target.dataset.test, target.dataset.mode || "exam");
+    else if (action === "answer") {
+      if (!activeQuiz) return;
+      activeQuiz.answers[activeQuiz.index] = Number(target.dataset.index);
+      persistQuizSession();
+      render();
+    } else if (action === "previous") {
+      activeQuiz.index = Math.max(0, activeQuiz.index - 1); activeQuiz.passageIndex = activeQuiz.items[activeQuiz.index].passageIndex; persistQuizSession(); render();
+    } else if (action === "next") {
+      activeQuiz.index = Math.min(activeQuiz.items.length - 1, activeQuiz.index + 1); activeQuiz.passageIndex = activeQuiz.items[activeQuiz.index].passageIndex; persistQuizSession(); render();
+    } else if (action === "jump") {
+      activeQuiz.index = Math.min(activeQuiz.items.length - 1, Number(target.dataset.index)); activeQuiz.passageIndex = activeQuiz.items[activeQuiz.index].passageIndex; persistQuizSession(); render();
+    } else if (action === "select-passage") { activeQuiz.passageIndex = Number(target.dataset.index); render(); }
+    else if (action === "finish") {
+      const unanswered = activeQuiz.answers.filter((answer) => answer === null).length;
+      if (unanswered && !window.confirm(`${unanswered} сұрақ жауапсыз қалды. Нәтижені қазір есептейміз бе?`)) return;
+      finishQuiz(false);
+    } else if (action === "exit-quiz") {
+      if (!window.confirm("Сынақ аяқталмады. Нұсқаларға шығасыз ба? Бұл талпыныстың жауаптары сақталмайды.")) return;
+      clearInterval(quizTimer); activeQuiz = null; sessionStorage.removeItem("bbjm-active-quiz"); syncIntegrityCover(); setView("practice");
+    } else if (action === "focus-skill") startFocus(target.dataset.skill);
+    else if (action === "refresh-report") { reportData = null; reportLoading = false; render(); }
+    else if (action === "export-csv") exportCsv();
+    else if (action === "print-report") window.print();
+    else if (action === "about") showAbout();
+  });
+
+  document.addEventListener("submit", (event) => {
+    const form = event.target.closest("form[data-form]");
+    if (!form) return;
+    event.preventDefault();
+    handleForm(form);
+  });
+
+  document.addEventListener("input", (event) => {
+    if (event.target.id === "report-search") {
+      reportFilter = event.target.value;
+      const position = event.target.selectionStart;
+      render();
+      const replacement = document.getElementById("report-search");
+      replacement?.focus(); replacement?.setSelectionRange(position, position);
+    }
+  });
+
+  document.getElementById("modal-close").addEventListener("click", closeModal);
+  document.getElementById("integrity-resume").addEventListener("click", resumeAfterFocusLoss);
+  modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
+  document.getElementById("menu-toggle").addEventListener("click", () => {
+    const nav = document.querySelector(".main-nav");
+    nav.classList.toggle("open");
+    document.getElementById("menu-toggle").setAttribute("aria-expanded", nav.classList.contains("open"));
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") recordFocusLoss("hidden");
+  });
+  window.addEventListener("blur", () => {
+    clearTimeout(blurTimer);
+    blurTimer = setTimeout(() => {
+      if (document.visibilityState !== "hidden" && !document.hasFocus()) recordFocusLoss("blur");
+    }, 250);
+  });
+  window.addEventListener("pagehide", () => recordFocusLoss("pagehide"));
+
+  const blockExamCopy = (event) => {
+    if (activeQuiz?.mode === "exam" && event.target.closest?.(".quiz-layout")) event.preventDefault();
+  };
+  ["contextmenu", "copy", "cut", "paste"].forEach((eventName) => document.addEventListener(eventName, blockExamCopy));
+  document.addEventListener("keydown", (event) => {
+    const shortcut = (event.ctrlKey || event.metaKey) && ["a", "c", "p", "s", "x"].includes(event.key.toLowerCase());
+    if (activeQuiz?.mode === "exam" && shortcut && event.target.closest?.(".quiz-layout")) event.preventDefault();
+  });
+
+  function showAbout() {
+    openModal(`<h2 id="modal-title">Тренажер форматы</h2><p>Бұл нұсқа қазақ тіліндегі оқу сауаттылығына арналған дайындық құралы.</p><div class="info-list"><div class="info-row"><span class="info-check">01</span><span>Әр толық нұсқада екі мәтінге құрылған 15 тапсырма бар.</span></div><div class="info-row"><span class="info-check">02</span><span>Әр тапсырмада төрт жауап нұсқасы, бір дұрыс жауап және түсіндірме бар.</span></div><div class="info-row"><span class="info-check">03</span><span>Толық сынаққа 30 минут беріледі. Үйрену режимінде жауаптан кейін түсіндірме ашылады.</span></div><div class="info-row"><span class="info-check">04</span><span>Ресми ББЖМ нәтижелері 500 балдық шкалаға келтірілуі мүмкін; мұнда көрсетілген пайыз — жаттығу нәтижесі ғана.</span></div></div><button class="button primary full" data-action="go-practice">Тренажерді ашу</button>`);
+  }
+
+  async function boot() {
+    try {
+      await request("/api/status");
+      if (authToken()) {
+        try { user = await request("/api/me"); }
+        catch { localStorage.removeItem("bbjm-auth-token"); user = null; }
+      }
+      const restored = restoreQuiz();
+      if (restored) {
+        activeQuiz = restored;
+        view = "quiz";
+        render();
+        if (restored.expired) finishQuiz(true); else if (restored.mode === "exam") runTimer();
+      } else render();
+    } catch (error) {
+      main.innerHTML = `<div class="page-shell"><div class="empty-card"><h3>Серверге қосылу мүмкін болмады</h3><p>Сайтты іске қосатын жергілікті серверді қайта бастаңыз.</p><div class="form-error">${esc(error.message)}</div></div></div>`;
+    }
+  }
+
+  boot();
+})();
+
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="ББЖМ Smart — басты бет">
+      <span class="brand-mark">Б</span>
+      <span class="brand-word">ББЖМ<span>SMART</span><small>оқу сауаттылығы</small></span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Негізгі мәзір">
+      <button class="nav-link active" data-view="home">Басты бет</button>
+      <button class="nav-link" data-view="practice">Тренажер</button>
+      <button class="nav-link" data-view="teacher">Мұғалімге</button>
+    </nav>
+    <div class="account-area" id="account-area"></div>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Мәзірді ашу" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="app-main" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="footer-brand"><span class="brand-mark mini">Б</span><span>ББЖМ Smart</span></div>
+    <span>9-сынып · Оқу сауаттылығы · Қазақ тіліндегі дайындық</span>
+    <button class="footer-about" data-action="about">Формат туралы</button>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Жабу">×</button>
+      <div id="modal-content"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="integrity-cover" id="integrity-cover" hidden role="alertdialog" aria-modal="true" aria-labelledby="integrity-title" aria-describedby="integrity-detail">
+    <div class="integrity-card">
+      <div class="integrity-mark" aria-hidden="true">●</div>
+      <div class="eyebrow">СЫНАҚ ҚОРҒАНЫСЫ</div>
+      <h2 id="integrity-title">Экран уақытша жабық</h2>
+      <p id="integrity-detail">Сынақтан басқа қолданбаға не бетке ауысу белгіленді. Мұғалім есебінде үзіліс саны көрінеді.</p>
+      <button class="button primary" id="integrity-resume" type="button">Сынақты жалғастыру</button>
+      <small>Егер кездейсоқ ауыссаңыз, осы батырманы басып жалғастырыңыз.</small>
+    </div>
+  </div>
+</body>
+</html>
