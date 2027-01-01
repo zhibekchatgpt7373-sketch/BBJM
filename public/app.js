@@ -254,8 +254,8 @@
         </section>
 
         <section class="stats-row" aria-label="Тренажер көрсеткіштері">
-          <div class="stat-card"><span class="stat-icon">◎</span><div><strong>5 нұсқа</strong><span>әрқайсысында 2 мәтін</span></div></div>
-          <div class="stat-card"><span class="stat-icon">▤</span><div><strong>75 тапсырма</strong><span>4 жауап нұсқасы</span></div></div>
+          <div class="stat-card"><span class="stat-icon">◎</span><div><strong>${tests().length} нұсқа</strong><span>әрқайсысында 2 мәтін</span></div></div>
+          <div class="stat-card"><span class="stat-icon">▤</span><div><strong>${tests().length * 15} тапсырма</strong><span>4 жауап нұсқасы</span></div></div>
           <div class="stat-card"><span class="stat-icon">◷</span><div><strong>30 минут</strong><span>толық сынаққа</span></div></div>
           <div class="stat-card"><span class="stat-icon">↗</span><div><strong>${average === null ? "—" : `${average}%`}</strong><span>${attempts.length ? `${attempts.length} талпыныс` : "нәтижеңіз осында"}</span></div></div>
         </section>
@@ -279,13 +279,13 @@
     const attempts = allAttempts();
     const skills = [...new Set(tests().flatMap((test) => test.questions.map((q) => q.skill)))];
     return `<div class="page-shell">
-      <div class="page-head"><div><div class="eyebrow">ДАЙЫНДЫҚ ЖОСПАРЫ</div><h1 class="page-title">Оқу сауаттылығы тренажері</h1><p class="lead">Бес толық нұсқа. Әр нұсқада екі мәтін және 15 біржауапты тапсырма бар. Нақты сынаққа ұқсатып орында немесе үйрену режимінде бірден кері байланыс ал.</p></div><span class="pill purple">75 тапсырма · қазақша</span></div>
+      <div class="page-head"><div><div class="eyebrow">ДАЙЫНДЫҚ ЖОСПАРЫ</div><h1 class="page-title">Оқу сауаттылығы тренажері</h1><p class="lead">${tests().length} толық нұсқа. Әр нұсқада екі мәтін және 15 біржауапты тапсырма бар. Нақты сынаққа ұқсатып орында немесе үйрену режимінде бірден кері байланыс ал.</p></div><span class="pill purple">${tests().length * 15} тапсырма · қазақша</span></div>
       <section class="practice-intro"><div><h2>Алдымен өзің таңда</h2><p>Толық сынақта уақыт жүреді, түсіндірме соңында ашылады. Үйрену режимінде әр жауаптан кейін қысқа талдау беріледі.</p></div><div class="practice-bubble">15</div></section>
       <div class="section-heading" style="margin-top:27px"><div><h2>Толық нұсқалар</h2><p>Әр нұсқа — жеке 30 минуттық сынақ.</p></div></div>
       <section class="test-grid">${tests().map((test, i) => {
         const tries = attempts.filter((attempt) => attempt.testId === test.id);
         const best = tries.length ? Math.max(...tries.map((attempt) => attempt.percent || 0)) : null;
-        return `<article class="test-card ${test.color}"><span class="test-number">0${i + 1}</span><h3>${esc(test.title)}</h3><p>${esc(test.subtitle)}</p><div class="test-meta"><span class="pill">2 мәтін</span><span class="pill">15 сұрақ</span><span class="pill">30 мин</span></div>${best !== null ? `<div class="test-progress"><progress class="progress-native" value="${best}" max="100" aria-label="Ең жақсы нәтиже ${best}%"></progress></div><div class="tiny muted" style="margin:-8px 0 14px">Ең жақсы нәтиже: ${best}% · ${tries.length} рет орындалды</div>` : ""}<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="button primary small" data-action="start-test" data-test="${test.id}" data-mode="exam">Толық сынақ</button><button class="button soft small" data-action="start-test" data-test="${test.id}" data-mode="study">Үйрену режимі</button></div></article>`;
+        return `<article class="test-card ${test.color}"><span class="test-number">${String(i + 1).padStart(2, "0")}</span><h3>${esc(test.title)}</h3><p>${esc(test.subtitle)}</p><div class="test-meta"><span class="pill">2 мәтін</span><span class="pill">15 сұрақ</span><span class="pill">30 мин</span></div>${best !== null ? `<div class="test-progress"><progress class="progress-native" value="${best}" max="100" aria-label="Ең жақсы нәтиже ${best}%"></progress></div><div class="tiny muted" style="margin:-8px 0 14px">Ең жақсы нәтиже: ${best}% · ${tries.length} рет орындалды</div>` : ""}<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="button primary small" data-action="start-test" data-test="${test.id}" data-mode="exam">Толық сынақ</button><button class="button soft small" data-action="start-test" data-test="${test.id}" data-mode="study">Үйрену режимі</button></div></article>`;
       }).join("")}</section>
       ${window.BBJM_STATIC_MODE ? `<div class="notice static-mode-note"><strong>GitHub Pages режимі:</strong> нәтижелер осы браузерде ғана сақталады. Оқушы телефонында жасалған нәтижелер мұғалімнің басқа құрылғысына автоматты жіберілмейді.</div>` : ""}
       <div class="section-heading"><div><h2>Тексерілетін дағдылар</h2><p>Әр нұсқада мәтінді түсінуден бастап дәлелмен қорытынды жасауға дейінгі тапсырмалар бар.</p></div></div>
