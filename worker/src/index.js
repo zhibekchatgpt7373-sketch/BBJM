@@ -351,11 +351,14 @@ async function api(request, env, url) {
       SELECT student_id, COUNT(*) AS count FROM integrity_events
       WHERE student_id IN (SELECT id FROM students WHERE class_id = ?) GROUP BY student_id
     `).bind(item.id).all();
-    const attemptsByStudent = new Map();
-    for (const attempt of attemptRows) attemptsByStudent.set(attempt.student_id, (attemptsByStudent.get(attempt.student_id) || 0) + 1);
-    const focusByStudent = new Map(focusRows.map((row) => [row.student_id, row.count]));
-    const students = rows.map((row) => publicStudent(row, attemptsByStudent.get(row.id) || 0, focusByStudent.get(row.id) || 0));
     const attempts = attemptRows.map((row) => ({ ...parseAttempt(row), nickname: row.nickname, studentId: row.student_id }));
+    const attemptsByStudent = new Map();
+    for (const attempt of attempts) {
+      if (!attemptsByStudent.has(attempt.studentId)) attemptsByStudent.set(attempt.studentId, []);
+      attemptsByStudent.get(attempt.studentId).push(attempt);
+    }
+    const focusByStudent = new Map(focusRows.map((row) => [row.student_id, row.count]));
+    const students = rows.map((row) => publicStudent(row, attemptsByStudent.get(row.id) || [], focusByStudent.get(row.id) || 0));
     const scoreValues = attempts.map((attempt) => attempt.percent);
     return { status: 200, data: {
       class: publicClass(item),
