@@ -244,7 +244,7 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
       <small>Егер кездейсоқ ауыссаңыз, осы батырманы басып жалғастырыңыз.</small>
     </div>
   </div>
-  <script>window.BBJM_STATIC_MODE = true;</script>
+  <script>window.BBJM_STATIC_MODE = false; window.BBJM_API_BASE = "https://bbjm-smart-api.bbjm-smart-edu.workers.dev";</script>
   <script>
 (function (root) {
   const question = (skill, prompt, options, correct, explanation, level = "Қолдану") => ({
@@ -475,6 +475,7 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
   const modal = document.getElementById("modal-backdrop");
   const modalContent = document.getElementById("modal-content");
   const toast = document.getElementById("toast");
+  const apiBase = String(window.BBJM_API_BASE || "").replace(/\/+$/, "");
   const labels = ["A", "B", "C", "D"];
   const newId = () => globalThis.crypto?.randomUUID?.() || `id-${Date.now()}-${Math.random().toString(16).slice(2)}`;
   function storageAdapter(name) {
@@ -649,7 +650,7 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
 
   async function request(path, options = {}) {
     if (window.BBJM_STATIC_MODE) return staticRequest(path, options);
-    const response = await fetch(path, {
+    const response = await fetch(`${apiBase}${path}`, {
       ...options,
       headers: { "Content-Type": "application/json", ...(authToken() ? { Authorization: `Bearer ${authToken()}` } : {}), ...(options.headers || {}) }
     });
@@ -958,7 +959,7 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
       <div class="section-heading"><div><h2>Дағды картасы</h2><p>Сынып жауаптарының қай бағытта жиі қиналғанын көрсетеді.</p></div></div>
       ${skillRows.length ? `<section class="side-card skill-list">${skillRows.map(([skill, row]) => { const percent = Math.round(row.correct / row.total * 100); return `<div><div class="skill-row"><strong>${esc(skill)}</strong><span>${row.correct}/${row.total} · ${percent}%</span></div><div class="skill-bar"><span data-width="${percent}"></span></div></div>`; }).join("")}</section>` : `<div class="empty-card"><div class="empty-icon">⌁</div><h3>Дағды картасы әлі бос</h3><p>Оқушылар сынақты аяқтаған кезде әр сұрақ дағды бойынша есепке алынады.</p></div>`}
       ${attempts.length ? `<div class="section-heading"><div><h2>Соңғы талпыныстар</h2><p>Жаңа нәтиже алдымен көрсетіледі.</p></div></div><section class="report-panel table-wrap"><table class="report-table"><thead><tr><th>Оқушы</th><th>Нұсқа</th><th>Нәтиже</th><th>Уақыт</th><th>Үзіліс белгісі</th><th>Күні</th></tr></thead><tbody>${attempts.slice(0, 20).map((attempt) => `<tr><td>${esc(attempt.nickname)}</td><td>${esc(attempt.testTitle)}</td><td><span class="score-chip">${attempt.score}/${attempt.total} · ${attempt.percent}%</span></td><td>${Math.floor(attempt.elapsedSeconds / 60)} мин</td><td>${attempt.focusLossCount ? `<span class="integrity-chip">${attempt.focusLossCount} рет</span>` : "Жоқ"}</td><td>${new Date(attempt.submittedAt).toLocaleDateString("kk-KZ")}</td></tr>`).join("")}</tbody></table></section>` : ""}
-      <p class="privacy-note">Үзіліс белгісі браузердің бет көрінуі/фокусы өзгергенін көрсетеді және автоматты дәлел болып саналмайды: хабарлама, қоңырау не браузер әрекеті де белгі түсіруі мүмкін. Оқушы басқа құрылғыны пайдаланса немесе Gemini фокусты өзгертпей ашылса, сайт оны анықтай алмайды. ${window.BBJM_STATIC_MODE ? "GitHub Pages нұсқасында есеп осы браузердегі localStorage ішінде сақталады; басқа құрылғылармен синхрондалмайды." : "Бұл — жергілікті демо-сайт; деректер осы компьютердегі data/bbjm-data.json файлына сақталады."}</p>
+      <p class="privacy-note">Үзіліс белгісі браузердің бет көрінуі/фокусы өзгергенін көрсетеді және автоматты дәлел болып саналмайды: хабарлама, қоңырау не браузер әрекеті де белгі түсіруі мүмкін. Оқушы басқа құрылғыны пайдаланса немесе Gemini фокусты өзгертпей ашылса, сайт оны анықтай алмайды. ${window.BBJM_STATIC_MODE ? "GitHub Pages демо-нұсқасында дерек осы браузерде ғана сақталады." : apiBase ? "Бұл нұсқада жауаптар мен нәтижелер ортақ дерекқорда сақталып, мұғалім есебінде көрінеді." : "Жергілікті нұсқада дерек data/bbjm-data.json файлына сақталады."}</p>
     </div>`;
   }
 
@@ -1002,7 +1003,7 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
   }
 
   function showStudentModal() {
-    openModal(`<h2 id="modal-title">Оқушы болып кіру</h2><p>Аты-жөніңіз бен сынып атауын жазыңыз. Оқушы кілті қажет емес.</p>${window.BBJM_STATIC_MODE ? `<div class="notice static-mode-note"><strong>GitHub Pages режимі:</strong> деректер әр браузерде бөлек сақталады. Мұғалім сынып ашқан браузерде ғана оқушы сол сыныпқа кіріп, нәтижесін ортақ көре алады.</div>` : ""}<form data-form="student-join"><div class="field-wrap"><label for="student-name">Оқушының аты-жөні</label><input class="field" id="student-name" name="name" autocomplete="name" placeholder="Мысалы, Айдана Нұрланқызы" required minlength="2" maxlength="60"></div><div class="field-wrap"><label for="student-class-name">Сынып атауы</label><input class="field" id="student-class-name" name="className" placeholder="Мысалы, 9 «А» · Қасымова" required minlength="2" maxlength="48"></div><div class="form-error" id="student-error"></div><button class="button primary full" type="submit">Жалғастыру</button></form>`);
+    openModal(`<h2 id="modal-title">Оқушы болып кіру</h2><p>Аты-жөніңіз бен сынып атауын жазыңыз. Оқушы кілті қажет емес.</p>${window.BBJM_STATIC_MODE ? `<div class="notice static-mode-note"><strong>GitHub Pages режимі:</strong> деректер әр браузерде бөлек сақталады. Мұғалім сынып ашқан браузерде ғана оқушы сол сыныпқа кіріп, нәтижесін ортақ көре алады.</div>` : ""}<form data-form="student-join"><div class="field-wrap"><label for="student-name">Оқушының аты-жөні</label><input class="field" id="student-name" name="name" autocomplete="name" placeholder="Мысалы, Айдана Нұрланқызы" required minlength="2" maxlength="60"></div><div class="field-wrap"><label for="student-class-name">Сынып атауы</label><input class="field" id="student-class-name" name="className" placeholder="Мысалы, 9 «А» · Қасымова" required minlength="2" maxlength="48"></div>${apiBase ? `<p class="tiny muted">Тест жауаптары мен нәтижесі мұғалімнің ортақ есебінде сақталады.</p>` : ""}<div class="form-error" id="student-error"></div><button class="button primary full" type="submit">Жалғастыру</button></form>`);
   }
 
   function showKeyModal({ title, detail, keyLabel, key, role }) {
@@ -1209,7 +1210,7 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
         if (restored.expired) finishQuiz(true); else if (restored.mode === "exam") runTimer();
       } else render();
     } catch (error) {
-      main.innerHTML = `<div class="page-shell"><div class="empty-card"><h3>Серверге қосылу мүмкін болмады</h3><p>Сайтты іске қосатын жергілікті серверді қайта бастаңыз.</p><div class="form-error">${esc(error.message)}</div></div></div>`;
+      main.innerHTML = `<div class="page-shell"><div class="empty-card"><h3>Қызметке қосылу мүмкін болмады</h3><p>Интернет байланысын тексеріп, бетті қайта ашыңыз. Нәтиже сақталмай тұрып көрсетілмейді.</p><div class="form-error">${esc(error.message)}</div></div></div>`;
     }
   }
 

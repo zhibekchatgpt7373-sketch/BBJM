@@ -1,0 +1,10 @@
+{
+  "name": "bbjm-smart-reading-literacy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Қазақ тіліндегі 9-сынып ББЖМ оқу сауаттылығы тренажері",
+  "scripts": {
+    "build": "node build_static_index.js",
+    "start": "node server.js"
+  }
+}

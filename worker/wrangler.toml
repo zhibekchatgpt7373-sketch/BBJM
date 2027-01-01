@@ -1,0 +1,13 @@
+name = "bbjm-smart-api"
+main = "src/index.js"
+compatibility_date = "2025-07-18"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bbjm-smart-data"
+database_id = "72f350ea-ed98-44af-818f-629016cc45d4"
+migrations_dir = "migrations"
+
+[vars]
+ALLOWED_ORIGINS = "https://zhibekchatgpt7373-sketch.github.io,http://localhost:4173,http://127.0.0.1:4173,http://localhost:8787,http://127.0.0.1:8787"
