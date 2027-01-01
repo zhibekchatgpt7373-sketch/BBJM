@@ -202,6 +202,48 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
 }
 
 </style>
+
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="ББЖМ Smart — басты бет">
+      <span class="brand-mark">Б</span>
+      <span class="brand-word">ББЖМ<span>SMART</span><small>оқу сауаттылығы</small></span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Негізгі мәзір">
+      <button class="nav-link active" data-view="home">Басты бет</button>
+      <button class="nav-link" data-view="practice">Тренажер</button>
+      <button class="nav-link" data-view="teacher">Мұғалімге</button>
+    </nav>
+    <div class="account-area" id="account-area"></div>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Мәзірді ашу" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="app-main" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="footer-brand"><span class="brand-mark mini">Б</span><span>ББЖМ Smart</span></div>
+    <span>9-сынып · Оқу сауаттылығы · Қазақ тіліндегі дайындық</span>
+    <button class="footer-about" data-action="about">Формат туралы</button>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Жабу">×</button>
+      <div id="modal-content"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="integrity-cover" id="integrity-cover" hidden role="alertdialog" aria-modal="true" aria-labelledby="integrity-title" aria-describedby="integrity-detail">
+    <div class="integrity-card">
+      <div class="integrity-mark" aria-hidden="true">●</div>
+      <div class="eyebrow">СЫНАҚ ҚОРҒАНЫСЫ</div>
+      <h2 id="integrity-title">Экран уақытша жабық</h2>
+      <p id="integrity-detail">Сынақтан басқа қолданбаға не бетке ауысу белгіленді. Мұғалім есебінде үзіліс саны көрінеді.</p>
+      <button class="button primary" id="integrity-resume" type="button">Сынақты жалғастыру</button>
+      <small>Егер кездейсоқ ауыссаңыз, осы батырманы басып жалғастырыңыз.</small>
+    </div>
+  </div>
   <script>window.BBJM_STATIC_MODE = true;</script>
   <script>
 (function (root) {
@@ -1170,46 +1212,5 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
 })();
 
 </script>
-</head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="ББЖМ Smart — басты бет">
-      <span class="brand-mark">Б</span>
-      <span class="brand-word">ББЖМ<span>SMART</span><small>оқу сауаттылығы</small></span>
-    </a>
-    <nav class="main-nav" id="main-nav" aria-label="Негізгі мәзір">
-      <button class="nav-link active" data-view="home">Басты бет</button>
-      <button class="nav-link" data-view="practice">Тренажер</button>
-      <button class="nav-link" data-view="teacher">Мұғалімге</button>
-    </nav>
-    <div class="account-area" id="account-area"></div>
-    <button class="menu-toggle" id="menu-toggle" aria-label="Мәзірді ашу" aria-expanded="false"><span></span><span></span></button>
-  </header>
-
-  <main id="app-main" tabindex="-1"></main>
-
-  <footer class="site-footer">
-    <div class="footer-brand"><span class="brand-mark mini">Б</span><span>ББЖМ Smart</span></div>
-    <span>9-сынып · Оқу сауаттылығы · Қазақ тіліндегі дайындық</span>
-    <button class="footer-about" data-action="about">Формат туралы</button>
-  </footer>
-
-  <div class="modal-backdrop hidden" id="modal-backdrop">
-    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="modal-close" id="modal-close" aria-label="Жабу">×</button>
-      <div id="modal-content"></div>
-    </section>
-  </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="integrity-cover" id="integrity-cover" hidden role="alertdialog" aria-modal="true" aria-labelledby="integrity-title" aria-describedby="integrity-detail">
-    <div class="integrity-card">
-      <div class="integrity-mark" aria-hidden="true">●</div>
-      <div class="eyebrow">СЫНАҚ ҚОРҒАНЫСЫ</div>
-      <h2 id="integrity-title">Экран уақытша жабық</h2>
-      <p id="integrity-detail">Сынақтан басқа қолданбаға не бетке ауысу белгіленді. Мұғалім есебінде үзіліс саны көрінеді.</p>
-      <button class="button primary" id="integrity-resume" type="button">Сынақты жалғастыру</button>
-      <small>Егер кездейсоқ ауыссаңыз, осы батырманы басып жалғастырыңыз.</small>
-    </div>
-  </div>
 </body>
 </html>
