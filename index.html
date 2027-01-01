@@ -539,6 +539,11 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
     const sessions = staticSessions();
     const session = token ? sessions[token] : null;
     const getClass = (code) => store.classes.find((item) => item.code === String(code || "").trim().toUpperCase());
+    const getClassByName = (name) => {
+      const normalized = String(name || "").trim().replace(/\s+/g, " ").toLocaleLowerCase("kk");
+      const matches = store.classes.filter((item) => item.name.trim().replace(/\s+/g, " ").toLocaleLowerCase("kk") === normalized);
+      return matches.length === 1 ? matches[0] : null;
+    };
     const getSessionClass = () => store.classes.find((item) => item.id === session?.classId);
     const newSession = (value) => {
       const newToken = staticKey("SESSION");
@@ -552,6 +557,7 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
       const teacherName = String(body.teacherName || "").trim().replace(/\s+/g, " ").slice(0, 60);
       const name = String(body.name || "").trim().replace(/\s+/g, " ").slice(0, 48);
       if (teacherName.length < 2 || name.length < 2) throw new Error("Мұғалімнің аты мен сынып атауын толық жазыңыз.");
+      if (store.classes.some((existing) => existing.name.toLocaleLowerCase("kk") === name.toLocaleLowerCase("kk"))) throw new Error("Бұл сынып атауы бар. Атауына мұғалімнің тегін немесе мектепті қосыңыз.");
       let code;
       do { code = `BB-${staticKey("").slice(1)}`; } while (getClass(code));
       const teacherKey = staticKey("USTAZ");
@@ -560,29 +566,33 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
       return { token: newSession({ role: "teacher", classId: item.id }), teacherKey, class: staticClass(item) };
     }
     if (method === "POST" && path === "/api/students/join") {
-      const item = getClass(body.code);
-      const nickname = String(body.nickname || "").trim().replace(/\s+/g, " ").slice(0, 36);
-      if (!item) throw new Error("Сынып коды табылмады. Кодты қайта тексеріңіз.");
-      if (nickname.length < 2) throw new Error("Бүркеншік ат кемінде 2 таңбадан тұрсын.");
-      if (item.students.some((student) => student.nickname.toLocaleLowerCase("kk") === nickname.toLocaleLowerCase("kk"))) throw new Error("Бұл бүркеншік ат сыныпта бар. Басқасын таңдаңыз.");
-      const studentKey = staticKey("OKU");
-      const student = { id: staticKey("STUDENT"), nickname, key: studentKey, createdAt: new Date().toISOString(), attempts: [], integrityEvents: [] };
-      item.students.push(student); staticSave(store);
-      return { token: newSession({ role: "student", classId: item.id, studentId: student.id }), studentKey, class: staticClass(item), student: { id: student.id, nickname } };
+      const className = String(body.className || body.class || "").trim().replace(/\s+/g, " ").slice(0, 48);
+      const nickname = String(body.name || body.studentName || body.nickname || "").trim().replace(/\s+/g, " ").slice(0, 60);
+      const item = className ? getClassByName(className) : getClass(body.code);
+      if (!item) throw new Error("Сынып табылмады. Сынып атауын мұғалімнен нақтылап алыңыз.");
+      if (nickname.length < 2) throw new Error("Аты-жөніңізді толық жазыңыз.");
+      let student = item.students.find((person) => String(person.nickname || person.name || "").toLocaleLowerCase("kk") === nickname.toLocaleLowerCase("kk"));
+      if (!student) {
+        student = { id: staticKey("STUDENT"), nickname, createdAt: new Date().toISOString(), attempts: [], integrityEvents: [] };
+        item.students.push(student);
+      }
+      staticSave(store);
+      return { token: newSession({ role: "student", classId: item.id, studentId: student.id }), class: staticClass(item), student: { id: student.id, nickname: student.nickname || student.name }, attempts: student.attempts || [] };
     }
     if (method === "POST" && path === "/api/login") {
       const item = getClass(body.code);
-      if (!item) throw new Error("Сынып коды табылмады.");
       const key = String(body.key || "").trim().toUpperCase();
       if (body.role === "teacher") {
-        if (key !== item.teacherKey) throw new Error("Мұғалім кілті сәйкес келмеді.");
-        return { token: newSession({ role: "teacher", classId: item.id }), class: staticClass(item), teacherName: item.teacherName };
+        const classroom = body.code ? item : store.classes.find((entry) => entry.teacherKey === key);
+        if (!classroom || key !== classroom.teacherKey) throw new Error("Мұғалім коды сәйкес келмеді.");
+        return { token: newSession({ role: "teacher", classId: classroom.id }), class: staticClass(classroom), teacherName: classroom.teacherName };
       }
       if (body.role === "student") {
-        const nickname = String(body.nickname || "").trim();
-        const student = item.students.find((person) => person.nickname.toLocaleLowerCase("kk") === nickname.toLocaleLowerCase("kk"));
-        if (!student || key !== student.key) throw new Error("Оқушының аты немесе жеке кілті сәйкес келмеді.");
-        return { token: newSession({ role: "student", classId: item.id, studentId: student.id }), class: staticClass(item), student: { id: student.id, nickname: student.nickname }, attempts: student.attempts };
+        const classroom = body.className ? getClassByName(body.className) : item;
+        const nickname = String(body.nickname || body.name || "").trim();
+        const student = classroom?.students.find((person) => String(person.nickname || person.name || "").toLocaleLowerCase("kk") === nickname.toLocaleLowerCase("kk"));
+        if (!student || student.key && key !== student.key) throw new Error("Сынып немесе оқушының аты сәйкес келмеді.");
+        return { token: newSession({ role: "student", classId: classroom.id, studentId: student.id }), class: staticClass(classroom), student: { id: student.id, nickname: student.nickname || student.name }, attempts: student.attempts || [] };
       }
       throw new Error("Кіру түрін таңдаңыз.");
     }
@@ -597,7 +607,7 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
     if (method === "POST" && path === "/api/focus-loss") {
       const item = getSessionClass();
       const student = item?.students.find((person) => person.id === session?.studentId);
-      if (!student || session?.role !== "student") throw new Error("Үзілісті тіркеу үшін оқушы кілтімен кіріңіз.");
+      if (!student || session?.role !== "student") throw new Error("Үзілісті тіркеу үшін оқушы болып кіріңіз.");
       if (!byId(body.testId) || !body.sessionId || !body.event?.id) throw new Error("Үзіліс деректері жарамсыз.");
       student.integrityEvents ||= [];
       if (!student.integrityEvents.some((event) => event.id === body.event.id)) student.integrityEvents.push({ ...body.event, sessionId: body.sessionId, testId: body.testId });
@@ -608,7 +618,7 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
       const item = getSessionClass();
       const student = item?.students.find((person) => person.id === session?.studentId);
       const test = byId(body.testId);
-      if (!student || session?.role !== "student") throw new Error("Нәтижені сақтау үшін оқушы кілтімен кіріңіз.");
+      if (!student || session?.role !== "student") throw new Error("Нәтижені сақтау үшін оқушы болып кіріңіз.");
       if (!test || !Array.isArray(body.answers)) throw new Error("Тест деректері жарамсыз.");
       const correctById = new Map(test.questions.map((question, index) => [`${test.id}-${index + 1}`, question]));
       const answers = body.answers.slice(0, 15).flatMap((row) => {
@@ -681,7 +691,7 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
     const recent = [...attempts].sort((a, b) => String(b.submittedAt).localeCompare(String(a.submittedAt))).slice(0, 3);
     const average = attempts.length ? Math.round(attempts.reduce((sum, attempt) => sum + (attempt.percent || 0), 0) / attempts.length) : null;
     const identity = user?.role === "student"
-      ? `<div class="notice" style="margin-top:18px"><strong>${esc(user.class?.name || "Сынып")}</strong> тобына қосылдыңыз. Сынып коды: <b>${esc(user.class?.code || "")}</b>. Жеке кілтіңізді сақтап қойыңыз.</div>`
+      ? `<div class="notice" style="margin-top:18px"><strong>${esc(user.class?.name || "Сынып")}</strong> тобына қосылдыңыз. Тест нәтижелеріңіз осы профильде сақталып, мұғалім кабинетінде көрінеді.</div>`
       : user?.role === "teacher"
         ? `<div class="notice" style="margin-top:18px">Сіз <strong>${esc(user.class?.name || "сынып")}</strong> сыныбының мұғалімісіз. Оқушы нәтижелерін мұғалім кабинетінен көресіз.</div>` : "";
     return `
@@ -917,10 +927,10 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
 
   function teacherGate() {
     const create = teacherGateTab === "create";
-    return `<div class="page-shell"><div class="page-head"><div><div class="eyebrow">МҰҒАЛІМГЕ АРНАЛҒАН КАБИНЕТ</div><h1 class="page-title">Сыныпты бір кодпен басқар</h1><p class="lead">Сыныпқа қосылу коды оқушыларға беріледі. Мұғалімнің жеке кілті тек осы кабинетке кіруге арналған.</p></div></div>
-      ${window.BBJM_STATIC_MODE ? `<div class="notice static-mode-note"><strong>GitHub Pages режимі:</strong> аккаунттар мен нәтижелер тек осы браузерде сақталады. Мұғалім компьютері мен оқушы телефоны арасында ортақ синхрондау жоқ; сыныпты бірге пайдалану үшін сервер нұсқасы қажет.</div>` : ""}
-      <section class="teacher-gate"><div class="teacher-gate-side"><div><span class="pill" style="color:#fff;background:rgba(255,255,255,.14)">МҰҒАЛІМ КАБИНЕТІ</span><h2>Сыныптың ілгерілеуі бір жерде.</h2><p>Әр талпыныс, орташа нәтиже және қате кеткен оқу дағдысы автоматты түрде жиналады.</p></div><div class="gate-illustration">◫</div></div><div class="teacher-gate-form"><div class="form-tabs"><button class="form-tab ${create ? "active" : ""}" data-action="teacher-tab" data-tab="create">Жаңа сынып</button><button class="form-tab ${!create ? "active" : ""}" data-action="teacher-tab" data-tab="login">Кіру</button></div>${create ? `<h2>Сынып ашу</h2><p>Сынып пен мұғалім атын енгізіңіз. Жеке кілт бір рет көрсетіледі — оны сақтап қойыңыз.</p><form data-form="teacher-create"><div class="field-wrap"><label for="teacher-name">Мұғалімнің аты</label><input class="field" id="teacher-name" name="teacherName" autocomplete="name" placeholder="Мысалы, Айгүл мұғалім" required minlength="2" maxlength="60"></div><div class="field-wrap"><label for="class-name">Сынып атауы</label><input class="field" id="class-name" name="name" placeholder="9 «А» сыныбы" required minlength="2" maxlength="48"></div><div class="form-error" id="teacher-error"></div><button class="button primary full" type="submit">Сынып ашу және кілт алу</button></form>` : `<h2>Мұғалім болып кіру</h2><p>Сынып коды мен өзіңіздің жеке кілтіңізді енгізіңіз. Оқушы коды бұл жерде жарамайды.</p><form data-form="teacher-login"><div class="field-wrap"><label for="teacher-code">Сынып коды</label><input class="field" id="teacher-code" name="code" placeholder="BB-XXXXXX" required autocomplete="off"></div><div class="field-wrap"><label for="teacher-key">Мұғалімнің жеке кілті</label><input class="field" id="teacher-key" name="key" placeholder="USTAZ-XXXXXXXX" required autocomplete="off"></div><div class="form-error" id="teacher-error"></div><button class="button primary full" type="submit">Кабинетке кіру</button></form>`}</div></section>
-      <div class="info-list"><div class="info-row"><span class="info-check">✓</span><span>Мұғалімнің кілті мен сыныпқа қосылу коды бөлек жасалады.</span></div><div class="info-row"><span class="info-check">✓</span><span>Оқушылар өз бүркеншік атымен тіркеліп, жеке оқу кілтін алады.</span></div><div class="info-row"><span class="info-check">✓</span><span>Есепті сүзуге, CSV ретінде жүктеуге немесе браузерден PDF етіп сақтауға болады.</span></div></div>
+    return `<div class="page-shell"><div class="page-head"><div><div class="eyebrow">МҰҒАЛІМГЕ АРНАЛҒАН КАБИНЕТ</div><h1 class="page-title">Сыныпты бір кодпен басқар</h1><p class="lead">Оқушылар аты-жөні мен сынып атауын енгізіп кіреді. Мұғалім кабинеті бір ғана жеке кодпен қорғалады.</p></div></div>
+      ${window.BBJM_STATIC_MODE ? `<div class="notice static-mode-note"><strong>GitHub Pages режимі:</strong> аккаунттар мен нәтижелер осы браузерде ғана сақталады. Телефон мен компьютер арасында ортақ синхрондау жоқ.</div>` : ""}
+      <section class="teacher-gate"><div class="teacher-gate-side"><div><span class="pill" style="color:#fff;background:rgba(255,255,255,.14)">МҰҒАЛІМ КАБИНЕТІ</span><h2>Сыныптың ілгерілеуі бір жерде.</h2><p>Әр талпыныс пен оқу дағдысы есепке жиналады.</p></div><div class="gate-illustration">◫</div></div><div class="teacher-gate-form"><div class="form-tabs"><button class="form-tab ${create ? "active" : ""}" data-action="teacher-tab" data-tab="create">Жаңа сынып</button><button class="form-tab ${!create ? "active" : ""}" data-action="teacher-tab" data-tab="login">Кіру</button></div>${create ? `<h2>Сынып ашу</h2><p>Сынып пен мұғалім атын енгізіңіз. Сізге бір кіру коды беріледі.</p><form data-form="teacher-create"><div class="field-wrap"><label for="teacher-name">Мұғалімнің аты-жөні</label><input class="field" id="teacher-name" name="teacherName" autocomplete="name" placeholder="Мысалы, Айгүл Қасымова" required minlength="2" maxlength="60"></div><div class="field-wrap"><label for="class-name">Сынып атауы</label><input class="field" id="class-name" name="name" placeholder="9 «А» · Қасымова" required minlength="2" maxlength="48"></div><div class="form-error" id="teacher-error"></div><button class="button primary full" type="submit">Сынып ашу</button></form>` : `<h2>Мұғалім болып кіру</h2><p>Сақтап қойған бір мұғалім кодын енгізіңіз.</p><form data-form="teacher-login"><div class="field-wrap"><label for="teacher-key">Мұғалімнің кіру коды</label><input class="field" id="teacher-key" name="key" placeholder="USTAZ-XXXXXXXX" required autocomplete="off"></div><div class="form-error" id="teacher-error"></div><button class="button primary full" type="submit">Кабинетке кіру</button></form>`}</div></section>
+      <div class="info-list"><div class="info-row"><span class="info-check">✓</span><span>Оқушыға жеке кілт берілмейді: аты-жөні мен сыныбы жеткілікті.</span></div><div class="info-row"><span class="info-check">✓</span><span>Мұғалімге тек бір кіру коды беріледі.</span></div><div class="info-row"><span class="info-check">✓</span><span>Есепті CSV ретінде жүктеуге немесе PDF етіп сақтауға болады.</span></div></div>
     </div>`;
   }
 
@@ -935,9 +945,9 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
       const row = skillTotals.get(answer.skill); row.total += 1; if (answer.selected === answer.correct) row.correct += 1;
     }));
     const skillRows = [...skillTotals].sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total).slice(0, 5);
-    return `<div class="page-shell"><section class="teacher-hero"><div><div class="eyebrow" style="color:#d4cef9">МҰҒАЛІМ КАБИНЕТІ</div><h1>Қош келдіңіз, ${esc(teacherName)}!</h1><p>${esc(classroom.name)} · дайындық барысы.</p></div><div class="class-code-box"><small>Оқушыларға берілетін сынып коды</small><strong>${esc(classroom.code)}</strong></div></section>
+    return `<div class="page-shell"><section class="teacher-hero"><div><div class="eyebrow" style="color:#d4cef9">МҰҒАЛІМ КАБИНЕТІ</div><h1>Қош келдіңіз, ${esc(teacherName)}!</h1><p>${esc(classroom.name)} · дайындық барысы.</p></div><div class="class-code-box"><small>Оқушыларға айтылатын сынып атауы</small><strong>${esc(classroom.name)}</strong></div></section>
       <section class="teacher-stats"><article class="teacher-stat"><span>Оқушы саны</span><strong>${students.length}</strong></article><article class="teacher-stat"><span>Тапсырылған тест</span><strong>${attempts.length}</strong></article><article class="teacher-stat"><span>Сыныптың орташа нәтижесі</span><strong>${average === null ? "—" : `${average}%`}</strong></article><article class="teacher-stat"><span>Белгіленген үзіліс</span><strong>${attempts.reduce((sum, attempt) => sum + (attempt.focusLossCount || 0), 0) + students.reduce((sum, student) => sum + (student.openFocusLossCount || 0), 0)}</strong></article></section>
-      <section class="report-panel"><div class="report-toolbar"><div><h3>Оқушылар және талпыныстар тарихы</h3><span class="tiny muted">${students.length ? "Нәтиже әр нұсқа бойынша сақталады" : "Кодты сыныппен бөліскен соң нәтижелер осында шығады"}</span></div><div class="report-actions"><input class="search-input" id="report-search" type="search" value="${esc(reportFilter)}" placeholder="Оқушыны іздеу…" aria-label="Оқушыны атымен сүзу"><button class="button outline small" data-action="export-csv">CSV жүктеу</button><button class="button soft small" data-action="print-report">PDF сақтау</button></div></div><div class="table-wrap"><table class="report-table"><thead><tr><th>Оқушы</th><th>Талпыныс</th><th>Орташа</th><th>Соңғы нұсқа</th><th>Соңғы нәтиже</th><th>Үзіліс белгісі</th></tr></thead><tbody>${filtered.length ? filtered.map((student) => {
+      <section class="report-panel"><div class="report-toolbar"><div><h3>Оқушылар және талпыныстар тарихы</h3><span class="tiny muted">${students.length ? "Нәтиже әр нұсқа бойынша сақталады" : "Оқушылар сынақ тапсырған соң нәтижелер осында шығады"}</span></div><div class="report-actions"><input class="search-input" id="report-search" type="search" value="${esc(reportFilter)}" placeholder="Оқушыны іздеу…" aria-label="Оқушыны атымен сүзу"><button class="button outline small" data-action="export-csv">CSV жүктеу</button><button class="button soft small" data-action="print-report">PDF сақтау</button></div></div><div class="table-wrap"><table class="report-table"><thead><tr><th>Оқушы</th><th>Талпыныс</th><th>Орташа</th><th>Соңғы нұсқа</th><th>Соңғы нәтиже</th><th>Үзіліс белгісі</th></tr></thead><tbody>${filtered.length ? filtered.map((student) => {
         const tries = student.attempts || [];
         const avg = tries.length ? Math.round(tries.reduce((sum, attempt) => sum + attempt.percent, 0) / tries.length) : null;
         const latest = [...tries].sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))[0];
@@ -988,17 +998,15 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
   function closeModal() { modal.classList.add("hidden"); modalContent.innerHTML = ""; }
 
   function showChooser() {
-    openModal(`<h2 id="modal-title">Қай кабинетке кіресіз?</h2><p>Мұғалім мен оқушының кілттері бөлек. Тек өз рөліңізді таңдаңыз.</p><div class="info-list"><button class="button primary full" data-action="choose-role" data-role="teacher">Мұғалім кабинеті</button><button class="button outline full" data-action="choose-role" data-role="student">Оқушы кабинеті</button></div>`);
+    openModal(`<h2 id="modal-title">Қай кабинетке кіресіз?</h2><p>Рөліңізді таңдаңыз. Оқушыға аты-жөні мен сыныбы жеткілікті, мұғалім бір кіру кодын қолданады.</p><div class="info-list"><button class="button primary full" data-action="choose-role" data-role="teacher">Мұғалім кабинеті</button><button class="button outline full" data-action="choose-role" data-role="student">Оқушы кабинеті</button></div>`);
   }
 
-  function showStudentModal(tab = "join") {
-    studentGateTab = tab;
-    const join = tab === "join";
-    openModal(`<h2 id="modal-title">${join ? "Сыныпқа қосылу" : "Оқушы болып кіру"}</h2><p>${join ? "Мұғалім берген сынып кодын және өз бүркеншік атыңызды енгізіңіз." : "Сынып коды, бүркеншік ат және жеке оқу кілті қажет."}</p>${window.BBJM_STATIC_MODE ? `<div class="notice static-mode-note"><strong>Ескерту:</strong> GitHub Pages-та сынып коды тек осы браузерде сақталады, сондықтан оқушы телефоны оны мұғалімнің компьютерінен автоматты таба алмайды.</div>` : ""}<div class="form-tabs"><button class="form-tab ${join ? "active" : ""}" data-action="student-tab" data-tab="join">Жаңа қосылу</button><button class="form-tab ${!join ? "active" : ""}" data-action="student-tab" data-tab="login">Кіру</button></div>${join ? `<form data-form="student-join"><div class="field-wrap"><label for="student-code">Сынып коды</label><input class="field" id="student-code" name="code" placeholder="BB-XXXXXX" required autocomplete="off"></div><div class="field-wrap"><label for="student-nickname">Бүркеншік ат</label><input class="field" id="student-nickname" name="nickname" placeholder="Мысалы, Айдана9А" minlength="2" maxlength="36" required></div><div class="form-error" id="student-error"></div><button class="button primary full" type="submit">Сыныпқа қосылу</button></form>` : `<form data-form="student-login"><div class="field-wrap"><label for="student-login-code">Сынып коды</label><input class="field" id="student-login-code" name="code" placeholder="BB-XXXXXX" required autocomplete="off"></div><div class="field-wrap"><label for="student-login-name">Бүркеншік ат</label><input class="field" id="student-login-name" name="nickname" required maxlength="36"></div><div class="field-wrap"><label for="student-key">Жеке оқу кілті</label><input class="field" id="student-key" name="key" placeholder="OKU-XXXXXXXX" required autocomplete="off"></div><div class="form-error" id="student-error"></div><button class="button primary full" type="submit">Оқушы болып кіру</button></form>`}`);
+  function showStudentModal() {
+    openModal(`<h2 id="modal-title">Оқушы болып кіру</h2><p>Аты-жөніңіз бен сынып атауын жазыңыз. Оқушы кілті қажет емес.</p>${window.BBJM_STATIC_MODE ? `<div class="notice static-mode-note"><strong>GitHub Pages режимі:</strong> деректер әр браузерде бөлек сақталады. Мұғалім сынып ашқан браузерде ғана оқушы сол сыныпқа кіріп, нәтижесін ортақ көре алады.</div>` : ""}<form data-form="student-join"><div class="field-wrap"><label for="student-name">Оқушының аты-жөні</label><input class="field" id="student-name" name="name" autocomplete="name" placeholder="Мысалы, Айдана Нұрланқызы" required minlength="2" maxlength="60"></div><div class="field-wrap"><label for="student-class-name">Сынып атауы</label><input class="field" id="student-class-name" name="className" placeholder="Мысалы, 9 «А» · Қасымова" required minlength="2" maxlength="48"></div><div class="form-error" id="student-error"></div><button class="button primary full" type="submit">Жалғастыру</button></form>`);
   }
 
-  function showKeyModal({ title, detail, keyLabel, key, code, role }) {
-    openModal(`<h2 id="modal-title">${esc(title)}</h2><p>${esc(detail)}</p><div class="key-reveal"><small>${esc(keyLabel)}</small><strong>${esc(key)}</strong></div><div class="key-reveal"><small>Сынып коды</small><strong>${esc(code)}</strong></div><p class="key-warning">Бұл жеке кілт бір рет қана көрсетіледі. Оны қағазға жазып немесе қауіпсіз жерде сақтаңыз. Мұғалім кілтін оқушыларға бермеңіз.</p><button class="button primary full" data-action="continue-after-key" data-role="${esc(role)}">Түсіндім, жалғастыру</button>`);
+  function showKeyModal({ title, detail, keyLabel, key, role }) {
+    openModal(`<h2 id="modal-title">${esc(title)}</h2><p>${esc(detail)}</p><div class="key-reveal"><small>${esc(keyLabel)}</small><strong>${esc(key)}</strong></div><p class="key-warning">Бұл кодты тек мұғалім сақтасын. Оқушыларға сынып атауын ғана айтыңыз.</p><button class="button primary full" data-action="continue-after-key" data-role="${esc(role)}">Түсіндім, жалғастыру</button>`);
   }
 
   function setIdentity(data, role) {
@@ -1019,16 +1027,12 @@ body.integrity-locked > :not(#integrity-cover) { visibility:hidden!important; }
       if (form.dataset.form === "teacher-create") {
         const result = await request("/api/classes", { method: "POST", body: JSON.stringify(data) });
         setIdentity({ ...result, teacherName: data.teacherName }, "teacher");
-        showKeyModal({ title: "Сынып дайын!", detail: "Оқушыларға сынып кодын беріңіз. Мұғалім кілтін тек өзіңіз сақтаңыз.", keyLabel: "МҰҒАЛІМНІҢ ЖЕКЕ КІЛТІ", key: result.teacherKey, code: result.class.code, role: "teacher" });
+        showKeyModal({ title: "Сынып дайын!", detail: "Оқушыларға сынып атауын айтыңыз. Мұғалім кодын өзіңіз сақтаңыз.", keyLabel: "МҰҒАЛІМНІҢ КІРУ КОДЫ", key: result.teacherKey, role: "teacher" });
       } else if (form.dataset.form === "teacher-login") {
         const result = await request("/api/login", { method: "POST", body: JSON.stringify({ role: "teacher", ...data }) });
         setIdentity(result, "teacher"); closeModal(); setView("teacher");
       } else if (form.dataset.form === "student-join") {
         const result = await request("/api/students/join", { method: "POST", body: JSON.stringify(data) });
-        setIdentity(result, "student");
-        showKeyModal({ title: "Сыныпқа қосылдыңыз!", detail: "Бүркеншік атыңыз бен жеке оқу кілтіңізді кейін қайта кіру үшін сақтаңыз.", keyLabel: "ОҚУШЫНЫҢ ЖЕКЕ КІЛТІ", key: result.studentKey, code: result.class.code, role: "student" });
-      } else if (form.dataset.form === "student-login") {
-        const result = await request("/api/login", { method: "POST", body: JSON.stringify({ role: "student", ...data }) });
         setIdentity(result, "student");
         const pending = pendingExamId; pendingExamId = null;
         closeModal();
